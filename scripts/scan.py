@@ -22,6 +22,7 @@ from pathlib import Path
 
 TIRET_CADRATIN = "\u2014"
 TIRET_DEMI = "\u2013"
+BARRE_HORIZONTALE = "\u2015"
 
 # Lexique : (motif regex, poids, numéro du motif dans motifs-ia-fr.md)
 LEXIQUE = [
@@ -32,7 +33,7 @@ LEXIQUE = [
     (r"\blevier(s)?\b", 2, 14),
     (r"\bécosystème(s)?\b", 2, 14),
     (r"\bpaysage (numérique|digital|actuel|concurrentiel)\b", 3, 14),
-    (r"\bà l'ère (du numérique|de l'IA|du digital)\b", 3, 14),
+    (r"\bà l'ère (du numérique|de l'ia|de l'intelligence artificielle|du digital)\b", 3, 14),
     (r"\bdans un monde (en constante évolution|où)\b", 3, 14),
     (r"\ben constante évolution\b", 2, 14),
     (r"\bplus que jamais\b", 2, 14),
@@ -47,8 +48,10 @@ LEXIQUE = [
     (r"\bsans précédent\b", 2, 14),
     (r"\bboost(er|e|ez)\b", 2, 14),
     (r"\bmarquant un tournant\b", 3, 15),
+    (r"\bjou(e|ent|er|ant) un rôle (clé|crucial|essentiel|central|majeur|déterminant)\b", 3, 15),
     (r"\bl'avenir s'annonce\b", 3, 15),
     (r"\bniché(e)? (au cœur|dans)\b", 3, 17),
+    (r"\binégalé(e|s|es)?\b", 2, 17),
     (r"\bselon (les|de nombreux) experts\b", 3, 18),
     (r"\bde nombreuses études (montrent|démontrent)\b", 3, 18),
     (r"\bse positionne comme\b", 2, 19),
@@ -70,19 +73,21 @@ LEXIQUE = [
     (r"\bexcellente question\b|\bj'espère que (cela|ça) (vous |t')aide\b", 4, 27),
     (r"\bn'hésitez (pas|surtout pas) à\b", 2, 27),
     (r"\bdans cet article,? nous (allons|verrons)\b", 3, 29),
-    (r"\bil (est|convient de) (important de )?(noter|souligner|rappeler) que\b", 3, 29),
+    (r"\bil (est|convient de) ((important|intéressant) de )?(noter|souligner|rappeler|comprendre) que\b", 3, 29),
     (r"\bil est (essentiel|crucial|primordial) de\b", 2, 29),
-    (r"\ben (conclusion|somme|résumé),", 2, 30),
+    (r"\ben (conclusion|somme|résumé|définitive),", 2, 30),
     (r"\bune chose est sûre\b", 3, 30),
     (r"\bqu'il s'agisse de\b|\bque ce soit (pour|en termes)\b", 1, 6),
     (r"\bfort(e)? de (mon|ma|mes|son|sa|ses|notre|nos)\b", 2, 14),
     (r"\brelever de nouveaux défis\b", 3, 14),
+    (r"\bque vous soyez [^.;:!?\n]{2,60} ou\b", 2, 32),
 ]
 
 STRUCTURES = [
     (r"\bce n'est pas (seulement |juste |simplement |qu')?[^.;:!?]{2,80}[,;:] c'est\b", 4, 1, "Pas X, mais Y"),
     (r"\bil ne s'agit pas (seulement |uniquement |simplement )?de [^.;!?]{2,80} mais\b", 4, 1, "Pas X, mais Y"),
     (r"\bnon pas [^.;!?]{2,60} mais\b", 2, 1, "Pas X, mais Y"),
+    (r"\bnon seulement [^.;!?]{2,80} mais (aussi|également|encore)\b", 2, 1, "Pas X, mais Y"),
     (r"(^|\. )(Le résultat|Le constat|La raison|La clé|Le secret|La réponse) ?:", 3, 10, "Deux-points dramatique"),
     (r"\?\s*(Elle|Il|C'est|La réponse)\b", 2, 4, "Question puis réponse mise en scène"),
 ]
@@ -143,8 +148,22 @@ def titre_en_capitales(titre: str) -> bool:
     return capitales / len(mots) >= 0.6
 
 
+def lisible(texte: str) -> str:
+    """Retire les caractères invisibles et ramène toute espace à l'espace simple.
+
+    Un caractère de largeur nulle dans un mot, ou une insécable entre deux mots,
+    ferait manquer les motifs du lexique.
+    """
+    sortie = []
+    for car in texte:
+        categorie = unicodedata.category(car)
+        if categorie != "Cf":
+            sortie.append(" " if categorie == "Zs" else car)
+    return "".join(sortie)
+
+
 def analyser(nom: str, brut: str) -> Rapport:
-    texte = unicodedata.normalize("NFC", retirer_code(brut)).replace("\u2019", "'")  # apostrophe typographique
+    texte = unicodedata.normalize("NFC", lisible(retirer_code(brut))).replace("\u2019", "'")  # apostrophe typographique
     r = Rapport(fichier=nom)
     bas = texte.lower()
 
@@ -158,7 +177,7 @@ def analyser(nom: str, brut: str) -> Rapport:
             r.constats.append(Constat(num, libelle, extrait(texte, m.start(), m.end()),
                                       numero_ligne(texte, m.start()), poids))
 
-    for m in re.finditer(f"[{TIRET_CADRATIN}{TIRET_DEMI}]", texte):
+    for m in re.finditer(f"[{TIRET_CADRATIN}{TIRET_DEMI}{BARRE_HORIZONTALE}]", texte):
         debut_ligne = texte.rfind("\n", 0, m.start()) + 1
         if texte[debut_ligne:m.start()].strip() == "":  # tiret de dialogue ou de liste
             continue

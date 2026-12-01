@@ -2,7 +2,7 @@
 
 Cette skill pour Claude Code et Claude.ai réécrit un texte français produit par une IA pour qu'on le croie écrit par une personne, sans changer ce qu'il affirme. C'est l'adaptation française de [blader/humanizer](https://github.com/blader/humanizer).
 
-*In English: this Claude Code skill rewrites French text written by an AI so that it reads as if a person wrote it. It checks 32 patterns specific to French and follows 40 register profiles, drawn from human writing published mostly before 2020. You can add your own emails so rewrites match your voice, and a small Python script flags the patterns without rewriting anything.*
+*In English: this Claude Code skill rewrites French text written by an AI so that it reads as if a person wrote it. It checks 32 patterns specific to French and follows 40 register profiles, drawn from human writing published mostly before 2020. You can add your own emails so rewrites match your voice, and two small Python scripts come with it: one flags the patterns without rewriting anything, the other strips invisible characters and fixes French spacing.*
 
 ## Installation
 
@@ -62,6 +62,19 @@ python3 scripts/scan.py docs/*.md --fail-above 40   # pour la CI
 
 Le script n'a aucune dépendance. Il liste les passages suspects et donne un score de 0 à 100, utile pour relire ; il ne dit pas qui a écrit le texte.
 
+## Nettoyer les caractères invisibles et la typographie
+
+```bash
+python3 scripts/nettoyer.py article.md -o article.md --rapport
+python3 scripts/nettoyer.py brouillon.txt --tirets --sans-markdown > mail.txt
+```
+
+Un texte copié depuis un assistant emporte souvent des caractères qu'on ne voit pas : espaces de largeur nulle, espaces fines, marques de sens d'écriture. Le script les retire, supprime les espaces en trop et rend insécable l'espace qui précède ; : ! ? et %. Il ne change aucun mot et laisse le code, les liens et les tirets de dialogue comme ils sont.
+
+`--tirets` remplace les tirets d'incise par des virgules. `--sans-markdown` enlève les `**` et les `#` d'un texte qui part dans un mail. `--sans-typo-fr` garde la ponctuation telle quelle, pour un message de forum par exemple. `--rapport` liste ce qui a été retiré.
+
+La skill lance ce nettoyage elle-même sur la version finale.
+
 ## Comment la skill a été construite
 
 La méthode vient de blader/humanizer : repérer les motifs, écrire un premier jet, le critiquer, livrer la version finale. Le catalogue de motifs part du guide *Signs of AI writing* de Wikipédia et ajoute ce qui est propre au français : titres en capitales à l'anglaise, connecteurs en série, calques de l'anglais, nominalisations, tiret cadratin.
@@ -95,7 +108,9 @@ La skill ne cherche pas à tromper les détecteurs d'IA et n'ajoute jamais de fa
 | `references/registres.md` | Les 40 profils de registre |
 | `references/sources.md` | Méthode de constitution du corpus |
 | `scripts/scan.py` | Repérage des motifs |
+| `scripts/nettoyer.py` | Caractères invisibles, espaces, typographie |
 | `scripts/ajouter.py` | Corpus personnel et profil de voix |
+| `tests/test_nettoyer.py` | Tests du nettoyage, à lancer avec `python3` |
 
 ## Licence
 

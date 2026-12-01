@@ -1,6 +1,6 @@
 ---
 name: french-humanizer
-description: Écrit ou réécrit une prose française pour qu'on la croie écrite par une personne et non générée par une IA, selon 40 registres (courrier, mail, juridique, presse, critique, fiche produit, README, documentation, commentaire de code, CV, lettre de motivation, LinkedIn, billet de DSI ou de chef de projet, roadmap, forum…). Deux usages : rédiger un texte neuf en français (mail, article, post, note, billet, documentation) qui sonne humain dès le premier jet, ou réécrire un texte qui sent l'IA sans changer ce qu'il dit. À utiliser quand l'utilisateur demande de rédiger un texte en français, ou dit « humanise », « rends ce texte moins IA », « ça sent ChatGPT », « réécris plus naturel », « enlève le style IA », « humaniser un texte IA », « humanizer en français », ou tape /french-humanizer. Aussi pour enrichir la skill : /french-humanizer add suivi du contexte (ou « ajoute ce texte au corpus ») puis d'un texte collé.
+description: Écrit ou réécrit une prose française pour qu'on la croie écrite par une personne et non générée par une IA, selon 40 registres (courrier, mail, juridique, presse, critique, fiche produit, README, documentation, commentaire de code, CV, lettre de motivation, LinkedIn, billet de DSI ou de chef de projet, roadmap, forum…). Deux usages : rédiger un texte neuf en français (mail, article, post, note, billet, documentation) qui sonne humain dès le premier jet, ou réécrire un texte qui sent l'IA sans changer ce qu'il dit. À utiliser quand l'utilisateur demande de rédiger un texte en français, ou dit « humanise », « rends ce texte moins IA », « ça sent ChatGPT », « réécris plus naturel », « enlève le style IA », « efface les traces d'IA », « retire les caractères invisibles », « humaniser un texte IA », « humanizer en français », ou tape /french-humanizer. Aussi pour enrichir la skill : /french-humanizer add suivi du contexte (ou « ajoute ce texte au corpus ») puis d'un texte collé.
 ---
 
 # French humanizer (humaniseur de texte IA en français)
@@ -31,9 +31,9 @@ Montrer seulement le texte final, sauf si l'utilisateur demande à voir la criti
 4. **Repérer les motifs.** Parcourir `references/motifs-ia-fr.md`, du plus fort au plus faible. Les cinq premiers justifient une correction dès la première occurrence. Ceux marqués *faible isolé* ne comptent que s'ils s'accumulent dans un même passage. Pour un long texte ou un dossier, `python3 scripts/scan.py fichier.md` donne un premier repérage chiffré (lexique, tirets, titres en capitales, connecteurs en série, uniformité des phrases).
 5. **Premier jet.** Réécrire sans tenir la structure d'origine pour acquise : fusionner, couper, réordonner si le fond y gagne. Viser les traits observés du profil (longueur des phrases, vocabulaire, ponctuation, formules d'usage).
 6. **Contrôle.** Relire le premier jet en se demandant ce qui fait encore « écrit par une IA » et le noter en deux ou trois lignes. Vérifier la fidélité : chaque nom, chiffre, date, citation, référence vient de la source ou de l'auteur.
-7. **Version finale.** Corriger ce que le contrôle a relevé.
+7. **Version finale.** Corriger ce que le contrôle a relevé, puis passer le texte par `scripts/nettoyer.py` (section « Nettoyage typographique ») et le livrer tel qu'il en sort.
 
-Quand l'utilisateur colle un texte, montrer : la liste courte des motifs trouvés (les plus forts d'abord), le premier jet, la critique, la version finale. Quand il donne un fichier, ne modifier que la prose : code, données, frontmatter, cibles de liens et citations restent intacts.
+Quand l'utilisateur colle un texte, montrer : la liste courte des motifs trouvés (les plus forts d'abord), le premier jet, la critique, la version finale. Quand il donne un fichier de texte ou de Markdown, le passer d'abord par `scripts/nettoyer.py`, puis ne modifier que la prose : code, données, frontmatter, cibles de liens et citations restent intacts.
 
 ## Règles fixes
 
@@ -73,8 +73,31 @@ Dans les registres soignés (juridique, courrier formel, presse, encyclopédique
 
 Dans les registres relâchés (forum, message entre amis, buzz), garder la ponctuation de l'auteur, même irrégulière ; ne rien « corriger » qui fasse partie de la voix, et ne pas ajouter de fautes.
 
+## Nettoyage typographique
+
+Un texte sorti d'un assistant ou d'un copier-coller garde des traces que la réécriture ne voit pas : caractères invisibles (espace de largeur nulle, marque d'ordre d'octets, césure conditionnelle, marques de sens d'écriture), espaces exotiques, balisage Markdown dans un mail, tirets d'incise, espace simple là où le français attend une insécable. `scripts/nettoyer.py` les retire sans changer un mot :
+
+```
+python3 scripts/nettoyer.py texte.md -o texte.md --tirets --rapport
+python3 scripts/nettoyer.py --tirets --sans-markdown <<'FIN_DU_TEXTE'
+[texte]
+FIN_DU_TEXTE
+```
+
+- **Quand le lancer.** Sur la version finale, avant de la livrer, que le texte soit réécrit ou neuf. Sur un fichier de texte ou de Markdown reçu, avant le repérage. Livrer le texte tel qu'il sort du script, sans le retaper.
+- **Jamais sur un fichier de code ou de données** (`.py`, `.js`, `.json`, `.csv`…) : le script le refuse, car il en prendrait le contenu pour des phrases. Pour un commentaire de code, passer seulement le texte du commentaire sur l'entrée standard, puis le remettre en place.
+- **`--tirets`** remplace les tirets d'incise par des virgules. C'est un filet : pendant la réécriture, on choisit soi-même entre la virgule, le point, les deux-points et les parenthèses. Ne pas mettre l'option si l'échantillon de voix de l'auteur emploie des tirets, ni si le texte cite quelqu'un qui en met : le script ne distingue pas une citation du reste.
+- **`--sans-markdown`** retire titres, gras, italiques et filets. À mettre quand le texte part là où le Markdown ne s'affiche pas (mail, courrier, LinkedIn, formulaire), jamais sur un README ou une documentation.
+- **`--sans-typo-fr`** ne pose pas les insécables. À mettre dans les registres relâchés (forum, message entre amis), où l'on garde la ponctuation de l'auteur.
+- **`--rapport`** écrit sur la sortie d'erreur ce qui a été retiré, puis le repérage de `scan.py` sur le résultat.
+
+Le script laisse intacts les blocs de code, les lignes indentées de quatre espaces, le code en ligne, le frontmatter, les adresses web et les cibles de liens, les tirets de dialogue ou de liste, les insécables déjà posées et les émojis composés. Il ne crée jamais d'espace : il rend insécable celle qui précède déjà ; : ! ? % ou qui borde un guillemet.
+
+Sans terminal, appliquer les mêmes règles à la main : n'écrire ni caractère invisible ni tiret d'incise, et poser les insécables.
+
 ## Vérifier le résultat
 
+- `python3 scripts/nettoyer.py texte.md --rapport > /dev/null` sur la version finale, avec les mêmes options que pour le nettoyage : le rapport doit dire « Rien à nettoyer ».
 - `python3 scripts/scan.py texte.md` sur la version finale : le score doit avoir nettement baissé. Il mesure les motifs du catalogue, pas l'auteur.
 - Relire à voix haute : une phrase qu'on ne dirait jamais à ce lecteur-là est à revoir.
 - Des détecteurs d'IA existent (GPTZero, ZeroGPT, Compilatio, Lucide.ai pour le français, Pangram…). Ils se trompent dans les deux sens et signalent aussi des textes humains. La skill n'est pas réglée pour eux : passer un détecteur ne dit rien de la qualité du texte, et on ne sacrifie jamais le sens pour faire baisser un score.
@@ -155,4 +178,5 @@ Les accents sont facultatifs dans le type (`mail-envoye` fonctionne). Si le type
 - `references/registres.md` : les 40 profils de registre, avec les traits observés sur le corpus humain, les dérives typiques d'une IA et un exemple réécrit.
 - `references/sources.md` : le corpus d'avant 2020 (jusqu'en 2021 pour quelques genres récents) qui a servi à établir les profils (liens, dates, ce qui en a été tiré).
 - `scripts/scan.py` : repérage automatique, sans dépendance, à lancer avec Python 3.
+- `scripts/nettoyer.py` : nettoyage des caractères invisibles, des espaces et de la typographie, sans dépendance.
 - `scripts/ajouter.py` : ajout de textes au corpus personnel, liste, profil de voix, suppression.
