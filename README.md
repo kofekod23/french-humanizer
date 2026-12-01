@@ -2,7 +2,7 @@
 
 Cette skill pour Claude Code et Claude.ai réécrit un texte français produit par une IA pour qu'on le croie écrit par une personne, sans changer ce qu'il affirme. C'est l'adaptation française de [blader/humanizer](https://github.com/blader/humanizer).
 
-*In English: this Claude Code skill rewrites French text written by an AI so that it reads as if a person wrote it. It checks 32 patterns specific to French and follows 37 register profiles, drawn from human writing published mostly before 2020. You can add your own emails so rewrites match your voice, and a small Python script flags the patterns without rewriting anything.*
+*In English: this Claude Code skill rewrites French text written by an AI so that it reads as if a person wrote it. It checks 32 patterns specific to French and follows 40 register profiles, drawn from human writing published mostly before 2020. You can add your own emails so rewrites match your voice, and a small Python script flags the patterns without rewriting anything.*
 
 ## Installation
 
@@ -66,7 +66,7 @@ Le script n'a aucune dépendance. Il liste les passages suspects et donne un sco
 
 La méthode vient de blader/humanizer : repérer les motifs, écrire un premier jet, le critiquer, livrer la version finale. Le catalogue de motifs part du guide *Signs of AI writing* de Wikipédia et ajoute ce qui est propre au français : titres en capitales à l'anglaise, connecteurs en série, calques de l'anglais, nominalisations, tiret cadratin.
 
-Les 37 profils de registre ont été établis en lisant des textes humains publiés avant 2020, jusqu'en 2021 pour quelques genres récents, donc avant la diffusion des assistants de rédaction fin 2022. Quand c'était possible, les pages ont été lues dans leur version archivée pour être sûr de leur date. Les types de sources :
+Les 40 profils de registre ont été établis en lisant des textes humains publiés avant 2020, jusqu'en 2021 pour quelques genres récents, donc avant la diffusion des assistants de rédaction fin 2022. Quand c'était possible, les pages ont été lues dans leur version archivée pour être sûr de leur date. Les types de sources :
 
 - décisions de justice, documentation réglementaire et documentation de fabricants ;
 - dépêches d'agence, presse nationale et régionale, éditoriaux ;
@@ -92,7 +92,7 @@ La skill ne cherche pas à tromper les détecteurs d'IA et n'ajoute jamais de fa
 |---|---|
 | `SKILL.md` | Déroulé, règles, typographie, « qui parle, à qui » |
 | `references/motifs-ia-fr.md` | Les 32 motifs, avec un avant/après chacun |
-| `references/registres.md` | Les 37 profils de registre |
+| `references/registres.md` | Les 40 profils de registre |
 | `references/sources.md` | Méthode de constitution du corpus |
 | `scripts/scan.py` | Repérage des motifs |
 | `scripts/ajouter.py` | Corpus personnel et profil de voix |

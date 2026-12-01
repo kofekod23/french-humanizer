@@ -43,6 +43,9 @@ Pour chaque profil : ce qu'on observe chez les humains, ce que fait une IA, ce q
 - 35. Critique musicale (presse)
 - 36. Critique de cinéma (presse)
 - 37. Forum de fans (musique, cinéma)
+- 38. Billet de DSI
+- 39. Billet de chef de projet
+- 40. Construire une roadmap (billet de responsable produit)
 
 ---
 
@@ -1110,6 +1113,89 @@ Huit profils de plus. Trois d'entre eux (remerciement d'entretien, proposition c
 
 **Après :**
 > Écouté deux fois. Trois bons titres, le reste c'est le précédent en moins bien. Le single passe encore, mais la fin de l'album, sérieux… :/
+
+---
+
+# Direction informatique, gestion de projet et feuille de route
+
+---
+
+## 38. Billet de DSI
+
+**Corpus :** deux billets de la rubrique « DSI Experience » d'IT-Connect, écrits par le DSI d'une ETI de 400 personnes : « Tous les lundis matin » (3 mars 2015) et « DSI Experience : j'embauche ! » (24 mars 2015).
+
+**Observé chez les humains**
+- L'auteur se situe d'emblée et chiffre son périmètre : ETI de 400 personnes, activité internationale 24/7, région parisienne, zone industrielle. Le « je » du DSI alterne avec le « nous » de son équipe.
+- Le billet part d'un fait de la semaine (trois CV arrivés après des semaines de silence, les contrôles du lundi matin) et en tire une règle de conduite. Pas de tour d'horizon du métier.
+- Listes d'actions concrètes à l'infinitif ou à l'impératif, avec le matériel réel : NTP, onduleurs, sondes d'hygrométrie, SAN en miroir, contrôleurs wifi, restauration d'une VM au hasard. Les détails vont jusqu'au sèche-cheveux pour tester une sonde et au 3699 pour l'heure exacte.
+- Guillemets de distance sur les mots du métier (« métier », « jobs », « routines », « bon » candidat), sigles avec points (D.S.I, S.I, E.T.I), gras sur les phrases clés, points de suspension fréquents, « etc... » et espaces irréguliers.
+- Ton direct et un peu taquin : énumération qui dérape (« liberté de manger à 11h pour les lève-tôt, à 12h comme les poules »), parenthèses d'aparté (« oui, allez-y ! »), post-scriptum qui désamorce, question finale au lecteur (« Alors, prêts à passer une bonne semaine ? »).
+- Signature qui résume la personne en traits courts : « autodidacte », « Aime les choses "simples" », « Pragmatique ».
+
+**Ce que fait une IA**
+- « Dans un contexte de transformation numérique, le DSI doit relever de nombreux défis : sécurité, cloud, recrutement des talents. » Généralités sur le rôle du DSI, aucun équipement nommé, aucun chiffre sur l'entreprise, conclusion sur l'« alignement stratégique ».
+
+**À viser :** la taille et le contexte de l'entreprise dès les premières lignes, un fait vécu daté (cette semaine, depuis quelques semaines), des actions qu'un administrateur pourrait reprendre telles quelles, les noms réels du matériel et des outils, une pointe d'humour personnel. Le DSI parle en responsable qui met les mains dans la salle serveurs, pas en consultant.
+
+**Avant :**
+> La supervision constitue un pilier essentiel de la gestion d'un système d'information. Cependant, elle ne saurait suffire à elle seule : il est crucial de mettre en place des procédures de contrôle régulières afin de garantir la continuité de service.
+
+**Après :**
+> Chez nous, la supervision remonte tout, sauf ce qu'on a oublié de lui faire surveiller. Alors le lundi à 9h, on restaure un fichier au hasard, on coupe un onduleur pour voir s'il crie et on vérifie que l'horloge du firewall n'a pas pris deux minutes d'avance. Une heure par semaine, et on dort mieux.
+
+(Exemple fictif.)
+
+---
+
+## 39. Billet de chef de projet
+
+**Corpus :** billet « Quel poste avant de devenir chef de projet ? » du blog anyideas.net, tenu par un chef de projet informatique, 6 octobre 2015 (archivé le 16 octobre 2015).
+
+**Observé chez les humains**
+- Le billet répond à un message de lecteur cité en entier, avec ses retours à la ligne d'origine. L'auteur répond en pair qui a vécu la situation, pas en formateur.
+- Intertitres familiers ou détournés : « Tu vas répondre à la question ou pas ? », « Ce n'est pas la taille qui compte… » suivi de la référence à Coluche entre parenthèses.
+- Une comparaison filée tirée de la vie courante (apprendre le vélo sur un parking vide le dimanche, puis rouler à 8h dans Paris le lundi), des expressions orales (« je vous le re-donne en mille », « et tout le toutim », « un paquebot sans pilote »).
+- Vocabulaire du métier sans détour : livrables, engagements, cycles projet, intérim, réunion de spécifications, projets de 3-4 mois. La PNL est citée et expliquée en une phrase.
+- Gras sur deux ou trois mots par paragraphe, émoticônes 🙂 et 😉, coquilles (« accummuler », « Cela répond-t-il »), points de suspension, question finale au lecteur.
+
+**Ce que fait une IA**
+- « Devenir chef de projet est un objectif ambitieux qui nécessite un ensemble de compétences variées : leadership, communication, organisation. Voici les étapes clés pour y parvenir. » Liste de qualités abstraites, aucune situation de projet, aucun ordre de grandeur.
+
+**À viser :** partir d'un cas réel (une question reçue, un projet raté, une réunion qui a mal tourné), parler du terrain avec ses personnes, ses durées et ses budgets, donner un conseil qu'on peut appliquer lundi. Le ton peut être oral et l'humour personnel ; les conseils restent précis.
+
+**Avant :**
+> Pour réussir en tant que chef de projet, il est essentiel de développer des compétences en communication et en gestion des parties prenantes. Une bonne planification permet par ailleurs d'anticiper les risques et d'assurer le succès du projet.
+
+**Après :**
+> Mon premier forfait faisait 18 jours. On en a passé 70. Le client envoyait chaque matin une nouvelle version de son fichier Excel de « problèmes » et personne n'avait signé les spécifications. Si c'était à refaire, je ferais valider le périmètre avant la première ligne de code, et je suspendrais le projet au premier jalon raté.
+
+(Exemple fictif.)
+
+---
+
+## 40. Construire une roadmap (billet de responsable produit)
+
+**Corpus :** billet Medium « Comment nous construisons notre produit chez Luko » (série ProductStories, n° 1), par la responsable produit d'une start-up d'assurance de 20 personnes, 4 avril 2019 ; seule la date affichée par Medium l'atteste, la première archive date de 2021.
+
+**Observé chez les humains**
+- La roadmap est décrite par le rituel qui la produit, pas par une définition : réunion mensuelle de toute l'équipe, projets soumis la semaine précédente, une minute par projet « top chrono », une minute pour l'équipe technique, vote, ratio importance business sur complexité technique.
+- Chiffres sur l'équipe (20 personnes, 60 % de technique), dates précises (« entre juin et août 2018 »), outil nommé (Notion), personnes nommées par leur prénom et leur rôle (« Benoit, notre CTO »).
+- Étapes numérotées avec des émojis chiffres, parenthèses de ton parlé (« oui, vraiment toute, et pas uniquement le head of X ou la head of Y »), « et hop », smileys « :) ».
+- Mots anglais du produit gardés tels quels (features, pitcher, head of, Customer Success), mélange avec le français courant.
+- Le bénéfice cité est concret et personnel : « ça m'aide à dire non plus facilement si quelqu'un vient me voir avec une idée en plein milieu du mois ».
+
+**Ce que fait une IA**
+- « Une roadmap produit efficace repose sur trois piliers : une vision claire, une priorisation rigoureuse et une communication transparente. Voici les étapes clés pour construire la vôtre. » Étapes génériques (définir la vision, collecter les besoins, prioriser, partager), sans rythme, sans chiffre, sans exemple d'arbitrage.
+
+**À viser :** raconter comment l'équipe fabrique réellement sa roadmap (qui propose, quand, combien de temps, qui tranche, avec quel critère), donner la taille de l'équipe et la fréquence, nommer l'outil, montrer un arbitrage ou un refus. Une roadmap décrite sans calendrier ni critère de choix sonne faux.
+
+**Avant :**
+> Élaborer une roadmap produit est un exercice stratégique qui permet d'aligner l'ensemble des parties prenantes autour d'une vision commune. Il convient de prioriser les initiatives en fonction de leur valeur et de leur faisabilité.
+
+**Après :**
+> Notre roadmap se décide le premier lundi du mois, en une heure. Chacun a rempli sa fiche la semaine d'avant : le problème, combien de clients il touche, la solution qu'il voit. Une minute de pitch, une minute pour que les développeurs donnent leur estimation, puis on vote. Ce qui n'est pas passé attend le mois suivant, y compris les idées du patron.
+
+(Exemple fictif.)
 
 ---
 
