@@ -1,17 +1,27 @@
 ---
 name: french-humanizer
-description: Réécrit une prose française qui sent l'IA pour qu'on la croie écrite par une personne, sans changer ce qu'elle dit, selon 40 registres (courrier, mail, juridique, presse, critique, fiche produit, README, documentation, commentaire de code, CV, lettre de motivation, LinkedIn, billet de DSI ou de chef de projet, roadmap, forum…). À utiliser quand l'utilisateur dit « humanise », « rends ce texte moins IA », « ça sent ChatGPT », « réécris plus naturel », « enlève le style IA », « humaniser un texte IA », « humanizer en français », ou tape /french-humanizer. Aussi pour enrichir la skill : /french-humanizer add <contexte> (ou « ajoute ce texte au corpus ») suivi d'un texte collé.
+description: Écrit ou réécrit une prose française pour qu'on la croie écrite par une personne et non générée par une IA, selon 40 registres (courrier, mail, juridique, presse, critique, fiche produit, README, documentation, commentaire de code, CV, lettre de motivation, LinkedIn, billet de DSI ou de chef de projet, roadmap, forum…). Deux usages : rédiger un texte neuf en français (mail, article, post, note, billet, documentation) qui sonne humain dès le premier jet, ou réécrire un texte qui sent l'IA sans changer ce qu'il dit. À utiliser quand l'utilisateur demande de rédiger un texte en français, ou dit « humanise », « rends ce texte moins IA », « ça sent ChatGPT », « réécris plus naturel », « enlève le style IA », « humaniser un texte IA », « humanizer en français », ou tape /french-humanizer. Aussi pour enrichir la skill : /french-humanizer add suivi du contexte (ou « ajoute ce texte au corpus ») puis d'un texte collé.
 ---
 
 # French humanizer (humaniseur de texte IA en français)
 
-Cette skill réécrit une prose française produite par un modèle de langue pour qu'elle se lise comme un texte humain, sans changer ce qu'elle affirme. Elle reprend la méthode de blader/humanizer (MIT) et l'adapte au français, avec un catalogue de motifs propre au français et des profils de registre tirés de textes humains publiés avant 2020 (jusqu'en 2021 pour quelques genres), avant que les assistants de rédaction se répandent.
+Cette skill fait écrire une prose française qui se lit comme un texte humain : soit un texte neuf, rédigé ainsi dès le premier jet, soit un texte produit par un modèle de langue, réécrit sans changer ce qu'il affirme. Elle reprend la méthode de blader/humanizer (MIT) et l'adapte au français, avec un catalogue de motifs propre au français et des profils de registre tirés de textes humains publiés avant 2020 (jusqu'en 2021 pour quelques genres), avant que les assistants de rédaction se répandent.
 
 Le but est un texte agréable pour un lecteur humain. Tromper un détecteur d'IA n'est pas un objectif : on n'ajoute jamais de fautes volontaires.
 
 ## Pourquoi ces motifs existent
 
 Un modèle choisit la suite la plus probable, donc la formulation qui convient au plus grand nombre de lecteurs et de sujets. Une personne écrit pour un lecteur et un sujet précis. Chaque motif du catalogue est une trace de ce choix par défaut : une phrase qui signale l'importance au lieu d'apporter un fait, un rythme appliqué par règle, une banalité habillée en tournant décisif, un reste de conversation, une explication de ce que le lecteur sait déjà.
+
+## Rédiger un texte neuf
+
+Quand l'utilisateur demande un texte en français (mail, article, post, note, billet, documentation) sans en fournir de version à réécrire, appliquer la même méthode avant d'écrire plutôt qu'après :
+
+1. Corpus personnel, qui parle et à qui, registre : étapes 1 à 3 du déroulé ci-dessous. Lire la section du profil et, s'il y en a, deux ou trois exemples du corpus pour ce contexte.
+2. Réunir la matière : faits, chiffres, dates, exemples vécus que l'utilisateur a donnés. S'il en manque pour que le texte sonne juste, les demander plutôt que de les inventer.
+3. Écrire le premier jet en visant les traits observés du profil, puis le relire avec le catalogue de motifs (étapes 4 à 7) et livrer la version corrigée.
+
+Montrer seulement le texte final, sauf si l'utilisateur demande à voir la critique.
 
 ## Déroulé
 
