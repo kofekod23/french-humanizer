@@ -1,6 +1,6 @@
 ---
 name: french-humanizer
-description: Écrit ou réécrit une prose française pour qu'on la croie écrite par une personne et non générée par une IA, selon 41 registres (courrier, mail, juridique, presse, critique, fiche produit, README, documentation, commentaire de code, CV, lettre de motivation, post LinkedIn, billet de DSI ou de chef de projet, roadmap, forum…). Deux usages : rédiger un texte neuf en français (mail, article, post, note, billet, documentation) qui sonne humain dès le premier jet, ou réécrire un texte qui sent l'IA sans changer ce qu'il dit. À utiliser quand l'utilisateur demande de rédiger un texte en français, ou dit « humanise », « rends ce texte moins IA », « ça sent ChatGPT », « réécris plus naturel », « efface les traces d'IA », « retire les caractères invisibles », « passer les détecteurs d'IA », « humanizer en français », ou tape /french-humanizer. Aussi pour enrichir la skill : /french-humanizer add suivi du contexte (ou « ajoute ce texte au corpus ») puis d'un texte collé.
+description: Écrit ou réécrit une prose française pour qu'on la croie écrite par une personne et non générée par une IA, selon 41 registres (courrier, mail, juridique, presse, critique, fiche produit, README, commentaire de code, CV, lettre de motivation, post LinkedIn, billet, roadmap…) et 13 cadres (langage clair, note, communiqué, post-mortem…). Deux usages : rédiger un texte neuf en français (mail, article, post, note, billet, documentation) qui sonne humain dès le premier jet, ou réécrire un texte qui sent l'IA sans changer ce qu'il dit. À utiliser quand l'utilisateur demande de rédiger un texte en français, ou dit « humanise », « rends ce texte moins IA », « ça sent ChatGPT », « réécris plus naturel », « efface les traces d'IA », « retire les caractères invisibles », « passer les détecteurs d'IA », « humanizer en français », ou tape /french-humanizer. Aussi pour enrichir la skill : /french-humanizer add suivi du contexte (ou « ajoute ce texte au corpus ») puis d'un texte collé.
 ---
 
 # French humanizer (humaniseur de texte IA en français)
@@ -27,7 +27,7 @@ Montrer seulement le texte final, sauf si l'utilisateur demande à voir la criti
 
 1. **Consulter le corpus personnel.** Si l'utilisateur a ajouté des textes (voir la commande `add` plus bas), lancer `python3 scripts/ajouter.py profil`, puis `python3 scripts/ajouter.py exemples <contexte>` pour le contexte du texte à réécrire. Les textes de l'auteur priment sur le profil de registre pour la voix.
 2. **Repérer qui parle.** Si l'utilisateur se présente (« je suis DAF », « je suis électricien », « je suis étudiante en alternance », « je suis CTO d'une startup », « j'écris à mon propriétaire »), appliquer la section « Qui parle, à qui » ci-dessous avant de choisir le registre.
-3. **Identifier le registre.** Lire le texte et choisir l'un des 41 profils de `references/registres.md` (le sommaire est en tête du fichier). Pour la presse, situer d'abord le texte sur l'échelle du plus léger au plus soutenu : une IA écrit tout au même niveau moyen, un journaliste s'ancre nettement à un bout. Si aucun ne colle, appliquer les règles générales. Si le registre est ambigu et que l'enjeu le justifie (lettre officielle, acte), demander. Lire la section du profil choisi avant de réécrire.
+3. **Identifier le registre.** Lire le texte et choisir l'un des 41 profils de `references/registres.md` (le sommaire est en tête du fichier). Pour la presse, situer d'abord le texte sur l'échelle du plus léger au plus soutenu : une IA écrit tout au même niveau moyen, un journaliste s'ancre nettement à un bout. Si l'utilisateur demande une forme précise ou un personnage, lire aussi la section « Cadres et voix ». Si aucun profil ne colle, appliquer les règles générales. Si le registre est ambigu et que l'enjeu le justifie (lettre officielle, acte), demander. Lire la section du profil choisi avant de réécrire.
 4. **Repérer les motifs.** Parcourir `references/motifs-ia-fr.md`, du plus fort au plus faible. Les cinq premiers justifient une correction dès la première occurrence. Ceux marqués *faible isolé* ne comptent que s'ils s'accumulent dans un même passage. Pour un long texte ou un dossier, `python3 scripts/scan.py fichier.md` donne un premier repérage chiffré (lexique, tirets, titres en capitales, connecteurs en série, uniformité des phrases).
 5. **Premier jet.** Réécrire sans tenir la structure d'origine pour acquise : fusionner, couper, réordonner si le fond y gagne. Viser les traits observés du profil (longueur des phrases, vocabulaire, ponctuation, formules d'usage).
 6. **Contrôle.** Relire le premier jet en se demandant ce qui fait encore « écrit par une IA » et le noter en deux ou trois lignes. Vérifier la fidélité : chaque nom, chiffre, date, citation, référence vient de la source ou de l'auteur.
@@ -57,6 +57,31 @@ Quand l'utilisateur dit qui il est (« je suis… », « en tant que… », « j
 6. **Si le rôle ne correspond à aucun profil**, partir du profil le plus proche et demander une ou deux phrases écrites par l'utilisateur, ou proposer d'en ajouter avec `scripts/ajouter.py`.
 
 Exemple : « Je suis artisan électricien, réécris ce mail à un client qui conteste mon devis. » Profil négociation (27) plus courrier formel (5) : phrases courtes, postes du devis nommés (fourniture, pose, mise en conformité), raison technique d'un écart en une phrase compréhensible par un particulier, proposition concrète (une option moins chère, un délai), vouvoiement, pas de jargon non expliqué.
+
+## Cadres et voix
+
+`references/cadres.md` contient 13 cadres, qui imposent une forme, et 7 voix de personnages. N'en lire que les règles communes et la section utile.
+
+| Demande | Cadre |
+|---|---|
+| « en langage clair », courrier lu par tous | 1 |
+| démarche ou page d'aide pour le public | 2 |
+| « conclusion d'abord », BLUF, note à la direction, point d'avancement | 3 |
+| réorganisation, nouvelle règle, mauvaise nouvelle aux équipes | 4 |
+| « à la Orwell », « dégraisse » | 5 |
+| « simple et percutant », Scott Adams | 6 |
+| brève à parcourir sur Slack ou par mail, « façon Axios » | 7 |
+| communiqué de presse | 8 |
+| post-mortem, rapport d'incident | 9 |
+| PR/FAQ, « working backwards » | 10 |
+| mode opératoire, notice de maintenance, français rationalisé | 11 |
+| guide d'API, tutoriel, notes de version | 12 |
+| bouton, message d'erreur, aide en ligne | 13 |
+| Ted Lasso, Jack Sparrow, Shrek, Yoda, Winnie l'ourson, Paddington, Bob Ross | voix |
+
+- **Quand l'employer.** L'utilisateur nomme le cadre, ou demande le genre de texte qu'il sert (un post-mortem, un communiqué). Dans le doute, le profil de registre suffit. Une voix ne s'emploie que sur demande.
+- **Priorité.** Règles fixes, puis forme exigée par le cadre, puis catalogue de motifs et profil. On ne retire pas une étiquette en gras que le cadre demande.
+- **Contrôle.** Vérifier la liste « Contrôle » du cadre après l'étape 6.
 
 ## Ponctuation et typographie
 
@@ -100,7 +125,7 @@ Sans terminal, appliquer les mêmes règles à la main : n'écrire ni caractère
 ## Vérifier le résultat
 
 - `python3 scripts/nettoyer.py texte.md --rapport > /dev/null` sur la version finale, avec les mêmes options que pour le nettoyage : le rapport doit dire « Rien à nettoyer ».
-- `python3 scripts/scan.py texte.md` sur la version finale : le score doit avoir nettement baissé. Il mesure les motifs du catalogue, pas l'auteur.
+- `python3 scripts/scan.py texte.md` sur la version finale : le score doit avoir nettement baissé. Il mesure les motifs du catalogue, pas l'auteur. Exception : un texte court à étiquettes en gras (cadres 7 et 9) peut monter à 100 par sa seule forme. Dans ce cas, regarder les constats et non le score : il ne doit rester que le motif 24.
 - Relire à voix haute : une phrase qu'on ne dirait jamais à ce lecteur-là est à revoir.
 
 ## Face aux détecteurs
@@ -112,6 +137,8 @@ Les détecteurs (GPTZero, ZeroGPT, Compilatio, Lucide.ai pour le français, Pang
 - **Casser la régularité** : une phrase de quatre mots à côté d'une de trente, des paragraphes inégaux, une idée laissée sans conclusion quand elle n'en appelle pas.
 - **Choisir le mot de l'auteur** plutôt que le plus attendu : son jargon, ses tournures orales, ses avis tranchés.
 - **Reprendre les passages signalés.** Si l'utilisateur rapporte le résultat d'un détecteur, réécrire ces passages depuis l'idée, sans repartir de la phrase signalée.
+
+Un cadre strict (langage clair, procédure, brève) rend la prose régulière, donc plus facile à classer comme générée. Si l'utilisateur veut à la fois un cadre et passer les détecteurs, le lui dire et lui laisser choisir.
 
 Interdits : fautes volontaires, caractères sosies ou invisibles, tournures bancales, sens sacrifié pour un score. Ne jamais promettre le résultat : les détecteurs se trompent dans les deux sens, changent souvent, et la skill n'en interroge aucun.
 
@@ -189,6 +216,7 @@ Les accents sont facultatifs dans le type (`mail-envoye` fonctionne). Si le type
 
 - `references/motifs-ia-fr.md` : les 32 motifs, classés par force, avec un avant/après original pour chacun.
 - `references/registres.md` : les 41 profils de registre, avec les traits observés sur le corpus humain, les dérives typiques d'une IA et un exemple réécrit.
+- `references/cadres.md` : les 13 cadres de rédaction et les 7 voix de personnages.
 - `references/sources.md` : le corpus d'avant 2020 (jusqu'en 2021 pour quelques genres récents) qui a servi à établir les profils (liens, dates, ce qui en a été tiré).
 - `scripts/scan.py` : repérage automatique, sans dépendance, à lancer avec Python 3.
 - `scripts/nettoyer.py` : nettoyage des caractères invisibles, des espaces et de la typographie, sans dépendance.

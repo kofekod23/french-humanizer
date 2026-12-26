@@ -2,7 +2,7 @@
 
 Cette skill pour Claude Code et Claude.ai réécrit un texte français produit par une IA pour qu'on le croie écrit par une personne, sans changer ce qu'il affirme. C'est l'adaptation française de [blader/humanizer](https://github.com/blader/humanizer).
 
-*In English: this Claude Code skill rewrites French text written by an AI so that it reads as if a person wrote it. It checks 32 patterns specific to French and follows 40 register profiles, drawn from human writing published mostly before 2020. You can add your own emails so rewrites match your voice, and two small Python scripts come with it: one flags the patterns without rewriting anything, the other strips invisible characters and fixes French spacing.*
+*In English: this Claude Code skill rewrites French text written by an AI so that it reads as if a person wrote it. It checks 32 patterns specific to French and follows 41 register profiles, drawn from human writing published mostly before 2020. It also offers 13 writing frameworks (plain language, decision memo, press release, postmortem...) and 7 character voices, adapted to French. You can add your own emails so rewrites match your voice, and two small Python scripts come with it: one flags the patterns without rewriting anything, the other strips invisible characters and fixes French spacing.*
 
 ## Installation
 
@@ -29,6 +29,14 @@ On peut aussi le demander en toutes lettres : « humanise ce courrier », « ce 
 Les détails de la version réécrite (chaque nuit, une fois par mois) doivent venir de l'auteur. S'ils manquent, la skill les demande au lieu de les inventer.
 
 Si vous dites qui vous êtes (« je suis DAF », « je suis artisan électricien, j'écris à un client »), la réécriture prend le vocabulaire et le niveau de ce métier, et s'adapte au destinataire. Pour coller à votre propre style, joignez deux ou trois paragraphes que vous avez écrits.
+
+## Demander une forme précise
+
+> « Réécris cette lettre en langage clair » · « fais-en une note de décision » · « rédige le post-mortem de la panne d'hier » · « annonce le retard façon Paddington »
+
+Treize cadres sont prévus : langage clair, page de service public, note de décision, annonce interne, règles d'Orwell, écriture simple, brève à étiquettes, communiqué de presse, post-mortem, PR/FAQ, procédure en français contrôlé, documentation pour développeurs, textes d'interface. Chacun fixe un ordre, des limites et une liste de contrôle. S'y ajoutent sept voix de personnages, de Yoda à Bob Ross.
+
+Ils viennent de [writing-skills](https://github.com/surendranb/writing-skills), écrit pour l'anglais. Les règles sans équivalent chez nous ont été retirées ou remplacées à partir de trois références : les conseils de l'État pour répondre aux usagers, un article sur le français rationalisé de l'aéronautique et le guide de Microsoft pour le français.
 
 ## Ajouter vos textes
 
@@ -106,6 +114,7 @@ La skill cherche à faire classer le texte comme humain par les détecteurs d'IA
 | `SKILL.md` | Déroulé, règles, typographie, « qui parle, à qui » |
 | `references/motifs-ia-fr.md` | Les 32 motifs, avec un avant/après chacun |
 | `references/registres.md` | Les 41 profils de registre |
+| `references/cadres.md` | 13 cadres de rédaction et 7 voix de personnages |
 | `references/sources.md` | Méthode de constitution du corpus |
 | `scripts/scan.py` | Repérage des motifs |
 | `scripts/nettoyer.py` | Caractères invisibles, espaces, typographie |
@@ -114,4 +123,4 @@ La skill cherche à faire classer le texte comme humain par les détecteurs d'IA
 
 ## Licence
 
-MIT. Méthode et structure reprises de [blader/humanizer](https://github.com/blader/humanizer) (MIT).
+MIT. Méthode et structure reprises de [blader/humanizer](https://github.com/blader/humanizer) (MIT). Cadres et voix adaptés de [surendranb/writing-skills](https://github.com/surendranb/writing-skills) (MIT).

@@ -68,6 +68,14 @@ La base est le guide « Signs of AI writing » du WikiProject AI Cleanup, tel qu
 |---|---|---|---|
 | 32 | **Registre uniforme et lecteur générique** | Même niveau de langue, même politesse, mêmes explications pour un juriste, un électronicien ou un ami ; rappel de ce que le lecteur sait déjà | Écrire pour ce lecteur-là : le profil de registre dit ce qu'il attend et ce qu'il n'a pas besoin qu'on lui explique. |
 
+## Corriger sans créer un autre tic
+
+- **Ne pas remplacer un mot du catalogue par un synonyme de même poids** (« crucial » par « essentiel »). Réécrire la phrase ou la couper.
+- **Ne pas mettre une virgule partout où il y avait un tiret.** Une suite de phrases à virgules et à points, sans autre ponctuation, se remarque aussi.
+- **Nommer la relation** au lieu de « lié à », « associé à », « en lien avec » : « filiale de », « financé par », « causé par ».
+- **Une coupe laisse un trou ?** Si le lecteur a besoin de ce qui manque, le signaler à l'auteur au lieu de le combler.
+- **Ce qui ne signe rien** : une grammaire correcte, un ton formel, un connecteur ordinaire bien placé.
+
 ## Exemple complet
 
 **Avant :**

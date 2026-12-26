@@ -63,7 +63,22 @@ De ces textes, on n'a tiré que des traits de style (longueur des phrases, formu
 
 - [blader/humanizer](https://github.com/blader/humanizer), licence MIT : déroulé (repérage, premier jet, critique, version finale), calibrage sur la voix, structure du catalogue.
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), WikiProject AI Cleanup : source des motifs généraux.
+- [surendranb/writing-skills](https://github.com/surendranb/writing-skills), licence MIT, version du 21 novembre 2026 (commit 03bd5bb) : point de départ des cadres et des voix de `cadres.md`, et de la section « Corriger sans créer un autre tic ».
 - Motifs propres au français (calques, titres en capitales, connecteurs en série, nominalisations, tiret) : observation directe et comparaison avec le corpus ci-dessus.
+
+## Sources françaises des cadres
+
+Ces textes fixent des règles ; ils ne font pas partie du corpus humain.
+
+| Cadre | Source | Ce qui en a été tiré |
+|---|---|---|
+| Langage clair, page de service public | Direction interministérielle de la transformation publique (DITP), « Formaliser des réponses aux usagers », juin 2022 ([PDF](https://www.modernisation.gouv.fr/files/2022-07/Formaliser%20des%20r%C3%A9ponses%20aux%20usagers.pdf)) | Douze mots par phrase en moyenne, deux lignes au plus, voix active, message clé d'abord, action attendue à la fin |
+| Langage clair | DITP, support du webinaire sur le langage clair, avril 2024 ([PDF](https://www.modernisation.gouv.fr/files/2024-04/support_presentation_webinaire_langageclair.pdf)) | Mots familiers, « vous », une idée par phrase, pas d'incise |
+| Procédure | K. Barthe et al., « GIFAS Rationalized French », *Technical Communication*, mai 1999 ([archive](https://web.archive.org/web/20251103005620/https://www.thefreelibrary.com/GIFAS+Rationalized+French%3A+A+Controlled+Language+for+Aerospace...-a056065286)) | Infinitif des consignes, infinitif passé exclu, temps admis, prépositions gardées. Le guide lui-même n'a pas été lu. |
+| Procédure | C. Chiodi et A. Dupont, mémoire de traduction, université de Genève, 2012 ([notice](https://archive-ouverte.unige.ch/unige:21650)) | Seuil de 20 et 30 mots attribué au guide du GIFAS, de seconde main |
+| Textes d'interface | Microsoft, *French (France) Localization Style Guide* ([PDF](https://download.microsoft.com/download/c/7/9/c7921dbd-4531-4a4e-8490-e4656d739f3d/fra-fra-StyleGuide.pdf)) | Majuscules, « vous » et jamais « on », « Sélectionnez » plutôt que « Cliquez », point final des messages d'erreur |
+
+Les règles d'origine (Orwell, Scott Adams, Associated Press, ASD-STE100, GOV.UK, Google, Amazon, Axios) ont été lues dans le projet writing-skills, pas dans leurs textes d'origine. Les seuils marqués *(repris)* en viennent.
 
 ## Enrichir le corpus
 
