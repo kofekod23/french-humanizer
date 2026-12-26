@@ -1,13 +1,13 @@
 ---
 name: french-humanizer
-description: Écrit ou réécrit une prose française pour qu'on la croie écrite par une personne et non générée par une IA, selon 40 registres (courrier, mail, juridique, presse, critique, fiche produit, README, documentation, commentaire de code, CV, lettre de motivation, LinkedIn, billet de DSI ou de chef de projet, roadmap, forum…). Deux usages : rédiger un texte neuf en français (mail, article, post, note, billet, documentation) qui sonne humain dès le premier jet, ou réécrire un texte qui sent l'IA sans changer ce qu'il dit. À utiliser quand l'utilisateur demande de rédiger un texte en français, ou dit « humanise », « rends ce texte moins IA », « ça sent ChatGPT », « réécris plus naturel », « enlève le style IA », « efface les traces d'IA », « retire les caractères invisibles », « humaniser un texte IA », « humanizer en français », ou tape /french-humanizer. Aussi pour enrichir la skill : /french-humanizer add suivi du contexte (ou « ajoute ce texte au corpus ») puis d'un texte collé.
+description: Écrit ou réécrit une prose française pour qu'on la croie écrite par une personne et non générée par une IA, selon 41 registres (courrier, mail, juridique, presse, critique, fiche produit, README, documentation, commentaire de code, CV, lettre de motivation, post LinkedIn, billet de DSI ou de chef de projet, roadmap, forum…). Deux usages : rédiger un texte neuf en français (mail, article, post, note, billet, documentation) qui sonne humain dès le premier jet, ou réécrire un texte qui sent l'IA sans changer ce qu'il dit. À utiliser quand l'utilisateur demande de rédiger un texte en français, ou dit « humanise », « rends ce texte moins IA », « ça sent ChatGPT », « réécris plus naturel », « efface les traces d'IA », « retire les caractères invisibles », « passer les détecteurs d'IA », « humanizer en français », ou tape /french-humanizer. Aussi pour enrichir la skill : /french-humanizer add suivi du contexte (ou « ajoute ce texte au corpus ») puis d'un texte collé.
 ---
 
 # French humanizer (humaniseur de texte IA en français)
 
 Cette skill fait écrire une prose française qui se lit comme un texte humain : soit un texte neuf, rédigé ainsi dès le premier jet, soit un texte produit par un modèle de langue, réécrit sans changer ce qu'il affirme. Elle reprend la méthode de blader/humanizer (MIT) et l'adapte au français, avec un catalogue de motifs propre au français et des profils de registre tirés de textes humains publiés avant 2020 (jusqu'en 2021 pour quelques genres), avant que les assistants de rédaction se répandent.
 
-Le but est un texte agréable pour un lecteur humain. Tromper un détecteur d'IA n'est pas un objectif : on n'ajoute jamais de fautes volontaires.
+Le but est un texte qu'un lecteur croit écrit par une personne et qu'un détecteur d'IA classe comme humain. Les deux se gagnent de la même façon, par la matière et le rythme (section « Face aux détecteurs »), jamais par des fautes volontaires.
 
 ## Pourquoi ces motifs existent
 
@@ -27,7 +27,7 @@ Montrer seulement le texte final, sauf si l'utilisateur demande à voir la criti
 
 1. **Consulter le corpus personnel.** Si l'utilisateur a ajouté des textes (voir la commande `add` plus bas), lancer `python3 scripts/ajouter.py profil`, puis `python3 scripts/ajouter.py exemples <contexte>` pour le contexte du texte à réécrire. Les textes de l'auteur priment sur le profil de registre pour la voix.
 2. **Repérer qui parle.** Si l'utilisateur se présente (« je suis DAF », « je suis électricien », « je suis étudiante en alternance », « je suis CTO d'une startup », « j'écris à mon propriétaire »), appliquer la section « Qui parle, à qui » ci-dessous avant de choisir le registre.
-3. **Identifier le registre.** Lire le texte et choisir l'un des 40 profils de `references/registres.md` (le sommaire est en tête du fichier). Pour la presse, situer d'abord le texte sur l'échelle du plus léger au plus soutenu : une IA écrit tout au même niveau moyen, un journaliste s'ancre nettement à un bout. Si aucun ne colle, appliquer les règles générales. Si le registre est ambigu et que l'enjeu le justifie (lettre officielle, acte), demander. Lire la section du profil choisi avant de réécrire.
+3. **Identifier le registre.** Lire le texte et choisir l'un des 41 profils de `references/registres.md` (le sommaire est en tête du fichier). Pour la presse, situer d'abord le texte sur l'échelle du plus léger au plus soutenu : une IA écrit tout au même niveau moyen, un journaliste s'ancre nettement à un bout. Si aucun ne colle, appliquer les règles générales. Si le registre est ambigu et que l'enjeu le justifie (lettre officielle, acte), demander. Lire la section du profil choisi avant de réécrire.
 4. **Repérer les motifs.** Parcourir `references/motifs-ia-fr.md`, du plus fort au plus faible. Les cinq premiers justifient une correction dès la première occurrence. Ceux marqués *faible isolé* ne comptent que s'ils s'accumulent dans un même passage. Pour un long texte ou un dossier, `python3 scripts/scan.py fichier.md` donne un premier repérage chiffré (lexique, tirets, titres en capitales, connecteurs en série, uniformité des phrases).
 5. **Premier jet.** Réécrire sans tenir la structure d'origine pour acquise : fusionner, couper, réordonner si le fond y gagne. Viser les traits observés du profil (longueur des phrases, vocabulaire, ponctuation, formules d'usage).
 6. **Contrôle.** Relire le premier jet en se demandant ce qui fait encore « écrit par une IA » et le noter en deux ou trois lignes. Vérifier la fidélité : chaque nom, chiffre, date, citation, référence vient de la source ou de l'auteur.
@@ -50,7 +50,7 @@ Quand l'utilisateur colle un texte, montrer : la liste courte des motifs trouvé
 Quand l'utilisateur dit qui il est (« je suis… », « en tant que… », « je travaille comme… ») ou à qui il écrit, la prose doit sonner comme un vrai membre de ce métier ou de cette situation.
 
 1. **Relever trois choses** : le métier ou le rôle (DAF, électricien, DRH, développeur, étudiant, locataire), le niveau (junior, senior, dirigeant), et le destinataire (client, recruteur, pair, administration, ami).
-2. **Choisir le profil de registre** le plus proche (par exemple : électricien qui écrit à un client, courrier formel ou fiche technique ; DAF qui publie sur LinkedIn, profil 32 ; CTO qui écrit un billet, profil 33 ; DSI qui raconte sa semaine, profil 38 ; chef de projet qui tire les leçons d'un projet, profil 39 ; responsable produit qui explique sa roadmap, profil 40 ; candidat junior, profils 4, 29 et 30).
+2. **Choisir le profil de registre** le plus proche (par exemple : électricien qui écrit à un client, courrier formel ou fiche technique ; DAF qui publie un article sur LinkedIn, profil 32 ; post LinkedIn court, profil 41 ; CTO qui écrit un billet, profil 33 ; DSI qui raconte sa semaine, profil 38 ; chef de projet qui tire les leçons d'un projet, profil 39 ; responsable produit qui explique sa roadmap, profil 40 ; candidat junior, profils 4, 29 et 30).
 3. **Prendre le vocabulaire réel du métier** au niveau de l'auteur : un électricien parle de section, de calibre et de différentiel 30 mA sans les expliquer à un confrère, mais les explique à un particulier ; un DAF parle de clôture, de BFR et de trésorerie ; un développeur de déploiement, de dette, de dépendances. Un senior cite des chiffres de périmètre (équipe, budget) ; un junior parle de ses tâches et de ce qu'il a appris.
 4. **Ajuster au destinataire** : on n'écrit pas à un pair comme à un client, ni à un recruteur comme à un ami. Tutoiement ou vouvoiement selon l'usage du milieu (souvent tutoiement entre développeurs, vouvoiement avec un client ou une administration).
 5. **Ne jamais inventer d'expertise.** Le rôle déclaré règle le ton et le vocabulaire, pas les faits : on n'ajoute ni chiffre, ni référence normative, ni réalisation que l'utilisateur n'a pas donnés. S'il en faut pour que le texte sonne juste, les demander.
@@ -102,7 +102,18 @@ Sans terminal, appliquer les mêmes règles à la main : n'écrire ni caractère
 - `python3 scripts/nettoyer.py texte.md --rapport > /dev/null` sur la version finale, avec les mêmes options que pour le nettoyage : le rapport doit dire « Rien à nettoyer ».
 - `python3 scripts/scan.py texte.md` sur la version finale : le score doit avoir nettement baissé. Il mesure les motifs du catalogue, pas l'auteur.
 - Relire à voix haute : une phrase qu'on ne dirait jamais à ce lecteur-là est à revoir.
-- Des détecteurs d'IA existent (GPTZero, ZeroGPT, Compilatio, Lucide.ai pour le français, Pangram…). Ils se trompent dans les deux sens et signalent aussi des textes humains. La skill n'est pas réglée pour eux : passer un détecteur ne dit rien de la qualité du texte, et on ne sacrifie jamais le sens pour faire baisser un score.
+
+## Face aux détecteurs
+
+Les détecteurs (GPTZero, ZeroGPT, Compilatio, Lucide.ai pour le français, Pangram…) cherchent surtout une prose prévisible et régulière. Pour qu'ils classent le texte comme humain :
+
+- **Réécrire en profondeur.** Changer l'ordre des idées, le découpage des phrases et l'angle d'attaque. Remplacer des mots par des synonymes laisse la structure du modèle en place.
+- **Mettre de la matière que le modèle n'aurait pas trouvée** : un nom, une date, un montant, un détail vécu, donnés par l'auteur. S'ils manquent, les demander.
+- **Casser la régularité** : une phrase de quatre mots à côté d'une de trente, des paragraphes inégaux, une idée laissée sans conclusion quand elle n'en appelle pas.
+- **Choisir le mot de l'auteur** plutôt que le plus attendu : son jargon, ses tournures orales, ses avis tranchés.
+- **Reprendre les passages signalés.** Si l'utilisateur rapporte le résultat d'un détecteur, réécrire ces passages depuis l'idée, sans repartir de la phrase signalée.
+
+Interdits : fautes volontaires, caractères sosies ou invisibles, tournures bancales, sens sacrifié pour un score. Ne jamais promettre le résultat : les détecteurs se trompent dans les deux sens, changent souvent, et la skill n'en interroge aucun.
 
 ## Calibrer sur la voix de l'auteur
 
@@ -177,7 +188,7 @@ Les accents sont facultatifs dans le type (`mail-envoye` fonctionne). Si le type
 ## Fichiers
 
 - `references/motifs-ia-fr.md` : les 32 motifs, classés par force, avec un avant/après original pour chacun.
-- `references/registres.md` : les 40 profils de registre, avec les traits observés sur le corpus humain, les dérives typiques d'une IA et un exemple réécrit.
+- `references/registres.md` : les 41 profils de registre, avec les traits observés sur le corpus humain, les dérives typiques d'une IA et un exemple réécrit.
 - `references/sources.md` : le corpus d'avant 2020 (jusqu'en 2021 pour quelques genres récents) qui a servi à établir les profils (liens, dates, ce qui en a été tiré).
 - `scripts/scan.py` : repérage automatique, sans dépendance, à lancer avec Python 3.
 - `scripts/nettoyer.py` : nettoyage des caractères invisibles, des espaces et de la typographie, sans dépendance.

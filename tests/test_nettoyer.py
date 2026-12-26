@@ -191,6 +191,16 @@ def test_scan_voit_a_travers_les_invisibles():
     assert {c.motif for c in tics.constats} >= {15, 32}
 
 
+def test_scan_repere_les_tics_linkedin():
+    genere = "🚀 Un client m'a dit non.\n\nEt là, tout a changé.\n\nVoici ce que j'en retiens :\n\n" \
+             "✅ L'écoute\n1️⃣ La clarté\n\nEt vous, qu'en pensez-vous ? 👇\n"
+    libelles = [c.libelle for c in analyser("t", genere).constats]
+    assert libelles.count("Émojis en puces") == 1
+    assert "Une phrase par paragraphe" in libelles
+    humain = "Le devis est signé, merci à toute l'équipe 👀\n\nOn attaque lundi.\n"
+    assert [c.libelle for c in analyser("t", humain).constats] == ["Émoji"]
+
+
 if __name__ == "__main__":
     tests = [f for nom, f in sorted(globals().items()) if nom.startswith("test_")]
     for test in tests:

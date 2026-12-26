@@ -25,7 +25,7 @@ Pour chaque profil : ce qu'on observe chez les humains, ce que fait une IA, ce q
 - 17. Fiche produit e-commerce
 - 18. Page produit de marque
 - 19. README et documentation de projet
-- 20. Article tech sur l'IA (2020-2021)
+- 20. Article tech sur l'IA (actualité, et article technique de praticien)
 - 21. Documentation technique
 - 22. Presse hi-fi (banc d'essai)
 - 23. Forum d'entraide grand public
@@ -46,6 +46,7 @@ Pour chaque profil : ce qu'on observe chez les humains, ce que fait une IA, ce q
 - 38. Billet de DSI
 - 39. Billet de chef de projet
 - 40. Construire une roadmap (billet de responsable produit)
+- 41. Post LinkedIn
 
 ---
 
@@ -636,7 +637,7 @@ Onze profils de plus, pour les textes qu'on rencontre le plus souvent au travail
 
 ---
 
-## 20. Article tech sur l'IA (2020-2021)
+## 20. Article tech sur l'IA (actualité, et article technique de praticien)
 
 **Corpus :** Blog du Modérateur, article sur GPT-3 et un blog écrit par IA, 20 août 2020 ; éditorial de Centre Inffo « Qui a peur de l'intelligence artificielle ? », 18 novembre 2020 ; article critique de LADN sur GPT-3, 1er mars 2021.
 
@@ -658,6 +659,31 @@ Onze profils de plus, pour les textes qu'on rencontre le plus souvent au travail
 
 **Après :**
 > Le modèle a rédigé 40 fiches produits en une heure pour un site de jardinage ; l'équipe en a gardé 12 après relecture. Les 28 autres inventaient des dimensions ou mélangeaient deux plantes.
+
+(Exemple fictif.)
+
+**Côté technique : article de praticien**
+
+**Corpus :** guide sur la classification d'images par réseaux de neurones convolutifs, blog d'un cabinet de conseil informatique, par deux auteurs du cabinet, 25 octobre 2016 (archivé en 2019).
+
+**Observé chez les humains**
+- Un cas précis porte tout l'article : une compétition Kaggle où il faut reconnaître des conducteurs distraits, avec ses dix catégories et ses 22 500 images.
+- Chaque affirmation de performance a son chiffre et sa mesure : 98 % de bonnes réponses par extraction de caractéristiques, 99 % après réentraînement, logloss de 0,37. La mesure est définie dans une note sous le paragraphe.
+- Le terme anglais du métier reste, avec un équivalent français à la première apparition ou entre parenthèses (« noyaux de convolution », « caractéristiques (features) »). Les outils ont un nom : Keras, VGG-16, XGBoost.
+- Les auteurs disent ce qu'ils ont choisi et pourquoi (« un excellent choix par défaut »), puis où ça coince : mémoire saturée par des lots trop gros, conducteurs prudents qui regardent à droite, confondus avec ceux qui discutent.
+- Le « nous » désigne l'équipe qui a fait les essais, le « vous » le lecteur qui va les refaire. Un peu d'humour (Pikachu au volant) au début et à la fin, aucun dans les explications.
+- Phrases de 18 mots en moyenne, de longueurs très inégales ; coquilles et anglicismes laissés ; références commentées en une phrase, annexe pour l'expérience de côté.
+
+**Ce que fait une IA**
+- Définition générale, liste d'avantages et d'inconvénients symétriques, « il existe plusieurs approches », aucun jeu de données, aucun échec, aucun choix assumé.
+
+**À viser :** un problème, un jeu de données, une mesure, ce qui a marché, ce qui a raté. Expliquer un mécanisme par ce qui entre et ce qui sort. Dire quand la méthode ne vaut pas le coup.
+
+**Avant :**
+> Le fine-tuning est une technique puissante qui permet d'adapter un modèle pré-entraîné à une tâche spécifique. Il offre de nombreux avantages, notamment un gain de temps considérable et des performances accrues.
+
+**Après :**
+> Nous avons réentraîné les deux dernières couches sur 1 800 tickets de support étiquetés à la main. La précision passe de 81 à 88 %, mesurée sur 300 tickets mis de côté. Les erreurs qui restent viennent presque toutes des tickets qui parlent à la fois de facture et de livraison : nos étiqueteurs n'étaient pas d'accord non plus. En dessous de 500 exemples, le réentraînement faisait moins bien que le modèle d'origine.
 
 (Exemple fictif.)
 
@@ -1194,6 +1220,61 @@ Huit profils de plus. Trois d'entre eux (remerciement d'entretien, proposition c
 
 **Après :**
 > Notre roadmap se décide le premier lundi du mois, en une heure. Chacun a rempli sa fiche la semaine d'avant : le problème, combien de clients il touche, la solution qu'il voit. Une minute de pitch, une minute pour que les développeurs donnent leur estimation, puis on vote. Ce qui n'est pas passé attend le mois suivant, y compris les idées du patron.
+
+(Exemple fictif.)
+
+---
+
+## 41. Post LinkedIn
+
+**Corpus :** huit posts publics en français, d'octobre 2018 à décembre 2019 : une recruteuse informatique, un post sur un outil de recrutement, un fondateur d'agence (deux posts), un dirigeant de PME, un spécialiste du droit du travail, un sondage sur la grève de décembre 2019, un salarié seul au bureau avant Noël. Pour un article long, voir le profil 32.
+
+**Observé chez les humains**
+- Le post part le plus souvent d'un fait récent et situé : « la semaine dernière », « hier », « ce matin », un lundi de grève. Pas d'accroche travaillée pour faire cliquer sur « voir plus ».
+- La longueur va de 20 à 200 mots. Quatre posts sur huit tiennent en 40 mots ou moins. L'un raconte un premier cours donné à HEC, huit ans après des concours ratés, en une phrase, et s'arrête sur « Voilà. ».
+- Dans les posts longs, les paragraphes sont inégaux : une ligne, puis quatre phrases d'affilée. La moyenne dépasse 20 mots par phrase.
+- La personne parle comme à l'oral : « tout le monde s'en fout », « Je suis censée faire quoi avec ça », « vous êtes des monstres », « alors on a pu discuter en attendant ».
+- Les autres existent : un client nommé et ce qu'il a fait, les collègues cités un par un, le candidat dont on rapporte la phrase entre guillemets droits.
+- Les chiffres sont bruts et complets (chiffre d'affaires hors taxes, effectif de départ et d'arrivée). Une liste numérotée « 1) 2) 3) » les présente une fois, sans gras ni émoji.
+- L'humour porte sur soi : une date qui n'existe pas, citée en direct à la télévision, reprise en post-scriptum.
+- Des émojis, mais rares : deux posts sur huit en ont, un ou deux chacun, en fin de phrase. Aucun en début de ligne. Hashtags absents dans cinq posts ; ailleurs, un seul, sauf le sondage qui en met cinq.
+- La fin est abrupte ou banale : « Excellente journée à tous », un remerciement, une question qui découle du sujet (« ce sera déjà plus constructif non ? »), un lien nu.
+- Majuscules d'insistance, phrases sans verbe, coquilles, double espace. Ces défauts se constatent, ils ne se fabriquent pas.
+
+**Ce que fait une IA**
+- Accroche isolée à suspense (« J'ai failli tout arrêter. »), puis une phrase par paragraphe jusqu'en bas.
+- Émojis en guise de puces (✅ 🚀 💡 👉), chiffres en émojis, flèches, gras Unicode, cinq hashtags génériques.
+- « Ravi de partager », « Et là, tout a changé », « Voici ce que j'ai appris », « 3 leçons », « Spoiler », « La vérité ? », « Ce n'est pas X, c'est Y ».
+- Une anecdote sans nom, sans date et sans lieu, dont la morale vaut pour tout le monde. « Et vous, qu'en pensez-vous ? 👇 », « Partagez si vous êtes d'accord ».
+
+**À viser :** une seule chose à dire, celle qu'on raconterait à un collègue. Commencer par ce qui s'est passé. S'arrêter quand c'est dit, même après trois lignes. Zéro émoji par défaut, un ou deux si l'auteur en met d'habitude, jamais en début de ligne. Pas de morale. Une question finale seulement si l'auteur veut vraiment la réponse. Demander avant d'écrire : quand, avec qui, quel chiffre, ce qui a surpris. Sans cette matière, proposer un post plus court, pas une anecdote inventée. Varier d'un post à l'autre : une même recette répétée se remarque sur un fil.
+
+Nettoyage : `--tirets --sans-markdown --sans-typo-fr`. LinkedIn n'affiche pas le Markdown, et personne n'y pose d'insécables à la main.
+
+**Avant :**
+> 🚀 J'ai appris une leçon précieuse cette semaine.
+>
+> Un client m'a dit non.
+>
+> Et c'est la meilleure chose qui me soit arrivée.
+>
+> Voici ce que j'en retiens :
+>
+> ✅ L'écoute avant tout
+> ✅ La transparence crée la confiance
+> ✅ Chaque échec est une opportunité
+>
+> Et vous, comment gérez-vous les refus ? 👇
+>
+> #Vente #Mindset #Leadership
+
+**Après :**
+> Un client m'a refusé un devis mardi parce qu'il le trouvait trop détaillé. Quatre pages, 31 lignes, j'en étais assez content. Il m'a dit « je veux savoir combien et quand, le reste je vous fais confiance ». Je lui ai renvoyé la même chose en une demi-page et il a signé jeudi.
+>
+> Du coup je me demande combien j'en ai perdu comme ça sans qu'on me le dise.
+
+**Après, version courte :**
+> Devis de 4 pages refusé mardi. Le même en une demi-page, signé jeudi.
 
 (Exemple fictif.)
 

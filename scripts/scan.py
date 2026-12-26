@@ -80,6 +80,10 @@ LEXIQUE = [
     (r"\bqu'il s'agisse de\b|\bque ce soit (pour|en termes)\b", 1, 6),
     (r"\bfort(e)? de (mon|ma|mes|son|sa|ses|notre|nos)\b", 2, 14),
     (r"\brelever de nouveaux défis\b", 3, 14),
+    (r"\bravie?s? de (vous )?(partager|annoncer)\b", 2, 27),
+    (r"\bvoici ce que j'(en )?(ai appris|retiens)\b", 3, 4),
+    (r"\bet là, tout a (changé|basculé)\b", 3, 2),
+    (r"\bet vous, qu'en pensez-vous\b", 3, 27),
     (r"\bque vous soyez [^.;:!?\n]{2,60} ou\b", 2, 32),
 ]
 
@@ -97,6 +101,9 @@ CONNECTEURS = ("par ailleurs", "en outre", "de plus", "ainsi", "enfin", "en effe
                "en conclusion", "pour conclure", "finalement")
 
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿⭐✅]")
+EMOJI_PUCE = re.compile(
+    r"^[ \t>]*(?:[-*][ \t]+)?(?:[\U0001F300-\U0001FAFF\u2190-\u21FF\u2600-\u27BF\u2B00-\u2BFF]|[0-9]\uFE0F?\u20E3)",
+    re.M)
 GRAS_ETIQUETTE = re.compile(r"\*\*[^*\n]{1,40}\s?:\*\*|\*\*[^*\n]{1,40}\*\*\s?:")
 MOTS_OUTILS = {"de", "du", "des", "la", "le", "les", "et", "à", "au", "aux", "en",
                "un", "une", "pour", "par", "sur", "dans", "avec", "ou", "d'", "l'"}
@@ -205,12 +212,23 @@ def analyser(nom: str, brut: str) -> Rapport:
         r.constats.append(Constat(25, "Émoji", extrait(texte, m.start(), m.end(), 15),
                                   numero_ligne(texte, m.start()), 1))
 
+    puces = len(EMOJI_PUCE.findall(texte))
+    if puces >= 3:  # une ou deux : fréquent chez les humains (icône, étape numérotée)
+        r.constats.append(Constat(25, "Émojis en puces", f"{puces} lignes", 0, 3))
+
     # Connecteurs en tête de paragraphe : signalés s'ils reviennent souvent
     paragraphes = [p.strip() for p in re.split(r"\n\s*\n", texte) if p.strip()]
     tetes = [p for p in paragraphes if p.lower().startswith(CONNECTEURS)]
     if len(paragraphes) >= 3 and len(tetes) / len(paragraphes) >= 0.4:
         r.constats.append(Constat(7, "Connecteurs en série en tête de paragraphe",
                                   f"{len(tetes)} paragraphes sur {len(paragraphes)}", 0, 3))
+
+    # Une phrase courte par paragraphe d'un bout à l'autre, mise en page des posts générés
+    courts = [p for p in paragraphes if "\n" not in p and len(p.split()) <= 15
+              and not re.match(r"[#>|*+-]|\d+[.)]", p)]
+    if len(paragraphes) >= 5 and len(courts) / len(paragraphes) >= 0.7:
+        r.constats.append(Constat(2, "Une phrase par paragraphe",
+                                  f"{len(courts)} paragraphes sur {len(paragraphes)}", 0, 3))
 
     # Rythme : uniformité de la longueur des phrases
     prose = re.sub(r"^\s*(#|[-*+]\s|\d+\.\s|>|\|).*$", "", texte, flags=re.M)

@@ -11,7 +11,7 @@ La base est le guide « Signs of AI writing » du WikiProject AI Cleanup, tel qu
 | # | Motif | Avant | Après |
 |---|---|---|---|
 | 1 | **Pas X, mais Y** | « Ce n'est pas un simple outil, c'est une nouvelle façon de travailler. » « Il ne s'agit pas seulement de vitesse, mais de confiance. » | Dire la chose : « L'outil remplace trois tableurs. » |
-| 2 | **Chute d'une ligne, fragment dramatique** | « Et c'est là toute la différence. » « Tout est dit. » « Simple. Efficace. Redoutable. » | Supprimer la chute qui répète l'exemple ; fondre les fragments en une affirmation précise. |
+| 2 | **Chute d'une ligne, fragment dramatique** | « Et c'est là toute la différence. » « Tout est dit. » « Simple. Efficace. Redoutable. » Sur LinkedIn : une phrase courte par paragraphe, du début à la fin. | Supprimer la chute qui répète l'exemple ; fondre les fragments en une affirmation précise. |
 | 3 | **Aphorisme creux** | « Au fond, ce qui compte vraiment, c'est l'humain. » « La confiance ne se décrète pas, elle se construit. » | Remplacer par l'affirmation concrète que la maxime prétend résumer. |
 | 4 | **Préambule mis en scène** | « Plongeons dans le vif du sujet. » « Soyons honnêtes : » « La réponse ? Elle tient en un mot. » | Supprimer l'élan et poser le propos. |
 | 5 | **Objection fantôme** | « Contrairement à ce que l'on pourrait penser… » « On pourrait être tenté de croire que… » | Retirer l'objection que personne n'a soulevée ; garder l'affirmation réelle. |
@@ -49,7 +49,7 @@ La base est le guide « Signs of AI writing » du WikiProject AI Cleanup, tel qu
 |---|---|---|---|
 | 23 | **Titres en capitales à l'anglaise** | « Les Avantages Clés De La Méthode » | « Avantages de la méthode ». Seule la première lettre et les noms propres prennent la majuscule. Très fort en français. |
 | 24 | **Gras décoratif, liste à étiquettes** | « **Performance :** la performance s'améliore » ; puces partout | Retirer le gras ; une liste étiquetée devient de la prose. |
-| 25 | **Titres décoratifs, émojis** | « 🚀 Phase de lancement : », « Le mot de la fin » | Nommer ce que contient la section ; pas d'émoji. |
+| 25 | **Titres décoratifs, émojis** | « 🚀 Phase de lancement : », « Le mot de la fin » | Nommer ce que contient la section ; pas d'émoji. Dans un post LinkedIn, un ou deux émojis en cours ou en fin de phrase restent naturels ; en puce au début des lignes, jamais. |
 | 26 | **Typographie anglaise** (*faible isolé*) | `il a dit "le projet"`, « 16ème », « 24% » | « le projet », 16e, 24 %, dans un registre soigné (voir la section Ponctuation de `SKILL.md`). |
 
 ## E. Restes de conversation et de brouillon

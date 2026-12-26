@@ -79,7 +79,7 @@ La skill lance ce nettoyage elle-même sur la version finale.
 
 La méthode vient de blader/humanizer : repérer les motifs, écrire un premier jet, le critiquer, livrer la version finale. Le catalogue de motifs part du guide *Signs of AI writing* de Wikipédia et ajoute ce qui est propre au français : titres en capitales à l'anglaise, connecteurs en série, calques de l'anglais, nominalisations, tiret cadratin.
 
-Les 40 profils de registre ont été établis en lisant des textes humains publiés avant 2020, jusqu'en 2021 pour quelques genres récents, donc avant la diffusion des assistants de rédaction fin 2022. Quand c'était possible, les pages ont été lues dans leur version archivée pour être sûr de leur date. Les types de sources :
+Les 41 profils de registre ont été établis en lisant des textes humains publiés avant 2020, jusqu'en 2021 pour quelques genres récents, donc avant la diffusion des assistants de rédaction fin 2022. Quand c'était possible, les pages ont été lues dans leur version archivée pour être sûr de leur date. Les types de sources :
 
 - décisions de justice, documentation réglementaire et documentation de fabricants ;
 - dépêches d'agence, presse nationale et régionale, éditoriaux ;
@@ -97,7 +97,7 @@ Le dépôt ne recopie aucun texte source. Il décrit des traits de style et donn
 
 ## Limites
 
-La skill ne cherche pas à tromper les détecteurs d'IA et n'ajoute jamais de fautes. Elle supprime par défaut les tirets cadratin et demi-cadratin, une règle de style plutôt qu'un signe d'écriture humaine, sauf si votre échantillon de voix en contient. Le nettoyage porte sur les caractères : il ne détecte ni n'efface un filigrane statistique, inscrit dans le choix des mots. La skill ne vérifie pas les faits du texte : elle les conserve et signale ceux qui manquent.
+La skill cherche à faire classer le texte comme humain par les détecteurs d'IA, en travaillant la matière, le rythme et le vocabulaire. Elle ne garantit pas le résultat : ces outils se trompent dans les deux sens, et elle n'en interroge aucun. Elle n'ajoute jamais de fautes. Elle supprime par défaut les tirets cadratin et demi-cadratin, une règle de style plutôt qu'un signe d'écriture humaine, sauf si votre échantillon de voix en contient. Le nettoyage porte sur les caractères : il ne détecte ni n'efface un filigrane statistique, inscrit dans le choix des mots. La skill ne vérifie pas les faits du texte : elle les conserve et signale ceux qui manquent.
 
 ## Contenu
 
@@ -105,7 +105,7 @@ La skill ne cherche pas à tromper les détecteurs d'IA et n'ajoute jamais de fa
 |---|---|
 | `SKILL.md` | Déroulé, règles, typographie, « qui parle, à qui » |
 | `references/motifs-ia-fr.md` | Les 32 motifs, avec un avant/après chacun |
-| `references/registres.md` | Les 40 profils de registre |
+| `references/registres.md` | Les 41 profils de registre |
 | `references/sources.md` | Méthode de constitution du corpus |
 | `scripts/scan.py` | Repérage des motifs |
 | `scripts/nettoyer.py` | Caractères invisibles, espaces, typographie |
