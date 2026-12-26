@@ -75,7 +75,7 @@ Dans les registres relâchés (forum, message entre amis, buzz), garder la ponct
 
 ## Nettoyage typographique
 
-Un texte sorti d'un assistant ou d'un copier-coller garde des traces que la réécriture ne voit pas : caractères invisibles (espace de largeur nulle, marque d'ordre d'octets, césure conditionnelle, marques de sens d'écriture), espaces exotiques, balisage Markdown dans un mail, tirets d'incise, espace simple là où le français attend une insécable. `scripts/nettoyer.py` les retire sans changer un mot :
+Un texte sorti d'un assistant ou d'un copier-coller garde des traces que la réécriture ne voit pas : caractères invisibles (espace de largeur nulle, marque d'ordre d'octets, césure conditionnelle, marques de sens d'écriture, sélecteurs de variante qui peuvent coder un message), lettres d'un autre alphabet glissées dans un mot, marqueurs de citation, espaces exotiques, balisage Markdown dans un mail, tirets d'incise, espace simple là où le français attend une insécable. `scripts/nettoyer.py` les retire sans changer un mot :
 
 ```
 python3 scripts/nettoyer.py texte.md -o texte.md --tirets --rapport
@@ -92,6 +92,8 @@ FIN_DU_TEXTE
 - **`--rapport`** écrit sur la sortie d'erreur ce qui a été retiré, puis le repérage de `scan.py` sur le résultat.
 
 Le script laisse intacts les blocs de code, les lignes indentées de quatre espaces, le code en ligne, le frontmatter, les adresses web et les cibles de liens, les tirets de dialogue ou de liste, les insécables déjà posées et les émojis composés. Il ne crée jamais d'espace : il rend insécable celle qui précède déjà ; : ! ? % ou qui borde un guillemet.
+
+Un filigrane statistique, inscrit dans le choix des mots par certains modèles, ne se voit pas et le script n'y peut rien. Une réécriture en profondeur l'affaiblit, mais rien ici ne permet de le mesurer : ne jamais promettre qu'il a disparu.
 
 Sans terminal, appliquer les mêmes règles à la main : n'écrire ni caractère invisible ni tiret d'incise, et poser les insécables.
 

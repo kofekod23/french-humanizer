@@ -3,7 +3,9 @@
 
 Ce que fait le script :
   1. supprime les caractères invisibles (largeur nulle, marques bidi, BOM,
-     césure conditionnelle, caractères « tag ») sans casser les émojis composés ;
+     césure conditionnelle, caractères « tag », sélecteurs de variante,
+     caractères de contrôle) sans casser les émojis composés, et les marqueurs
+     de citation laissés par un assistant ;
   2. ramène les espaces exotiques à l'espace simple, sans toucher aux espaces
      insécables déjà en place ;
   3. normalise en NFC, retire les espaces en fin de ligne, les espaces doubles
@@ -12,7 +14,9 @@ Ce que fait le script :
      déjà le signe (; : ! ? % et guillemets), sauf avec --sans-typo-fr ;
   5. en option, retire le balisage Markdown (--sans-markdown) et remplace les
      tirets d'incise par des virgules (--tirets) ;
-  6. avec --rapport, liste ce qui a changé puis lance scan.py sur le résultat.
+  6. ramène à l'alphabet latin les lettres sosies (cyrillique ou grec dans un
+     mot latin) et les lettres stylisées (gras mathématique, pleine chasse) ;
+  7. avec --rapport, liste ce qui a changé puis lance scan.py sur le résultat.
 
 Les étapes 1 et 2 portent sur tout le texte. Les suivantes laissent intacts le
 frontmatter, les blocs de code, les lignes indentées de quatre espaces, le code
@@ -23,7 +27,7 @@ code ou de données (.py, .json, .csv…), dont il prendrait le contenu pour des
 phrases. Pour un commentaire de code, passer son texte sur l'entrée standard.
 
 Le script ne change ni les mots ni les phrases : c'est le travail de la
-réécriture.
+réécriture. Un filigrane statistique, qui tient au choix des mots, lui échappe.
 
 Usage :
     python3 nettoyer.py entree.txt -o sortie.txt --rapport
@@ -49,7 +53,28 @@ BLANCS = " \\t" + INSECABLE + FINE_INSECABLE  # pour une classe de caractères
 # Toutes les espaces Unicode, sauf l'espace simple et les deux insécables du français
 ESPACES_EXOTIQUES = {chr(c) for c in range(0x3001)
                      if unicodedata.category(chr(c)) == "Zs"} - {" ", INSECABLE, FINE_INSECABLE}
-SEPARATEURS_DE_LIGNE = {"\u2028", "\u2029"}
+# Blancs que l'Unicode ne classe pas parmi les espaces : braille vide, remplissages coréens
+ESPACES_EXOTIQUES |= {chr(c) for c in (0x2800, 0x3164, 0xFFA0)}
+# Tabulation verticale, saut de page, NEL, séparateurs de ligne et de paragraphe
+SEPARATEURS_DE_LIGNE = {chr(c) for c in (0x0B, 0x0C, 0x85, 0x2028, 0x2029)}
+VARIANTES_D_EMOJI = {chr(0xFE0E), chr(0xFE0F)}
+TOUCHE = chr(0x20E3)  # entoure un chiffre dans les émojis de touche
+# Invisibles hors catégorie Cf ; les sélecteurs de variante peuvent coder un message entier
+AUTRES_INVISIBLES = {chr(c) for plage in (
+    range(0x034F, 0x0350), range(0x115F, 0x1161), range(0x17B4, 0x17B6), range(0x180B, 0x1810),
+    range(0xFE00, 0xFE10), range(0xE0100, 0xE01F0)) for c in plage}
+CITATION = re.compile(f"{chr(0xE200)}[^{chr(0xE201)}\\n]{{0,300}}{chr(0xE201)}")
+
+SOSIES = dict(zip(
+    "".join(map(chr, (
+        0x430, 0x435, 0x43E, 0x440, 0x441, 0x443, 0x445, 0x456, 0x458, 0x455,   # cyrillique
+        0x410, 0x412, 0x415, 0x41A, 0x41C, 0x41D, 0x41E, 0x420, 0x421, 0x422, 0x423, 0x425,
+        0x406, 0x408, 0x405,
+        0x3BF, 0x391, 0x392, 0x395, 0x396, 0x397, 0x399, 0x39A, 0x39C, 0x39D,   # grec
+        0x39F, 0x3A1, 0x3A4, 0x3A5, 0x3A7))),
+    "aeopcyxijs" "ABEKMHOPCTYX" "IJS" "oABEZHIKMN" "OPTYX"))
+MOT = re.compile(r"[^\W\d_]+")
+STYLISEES = re.compile(f"[{chr(0x1D400)}-{chr(0x1D7FF)}{chr(0xFF01)}-{chr(0xFF5E)}]")
 EXTENSIONS_DE_PROSE = {"", ".md", ".markdown", ".mdx", ".txt", ".text"}
 
 # Passages à ne pas toucher, remplacés par un jeton le temps du nettoyage
@@ -89,12 +114,27 @@ def _liant_d_emoji(texte: str, i: int) -> bool:
             and unicodedata.category(texte[i + 1]) == "So")
 
 
+def _variante_d_emoji(texte: str, i: int) -> bool:
+    """Vrai si le sélecteur en position i suit directement un symbole ou forme une touche."""
+    return i > 0 and (unicodedata.category(texte[i - 1]) in {"So", "Sm", "Sk"}
+                      or texte[i - 1] in "\u203c\u2049\u3030"
+                      or texte[i + 1:i + 2] == TOUCHE)
+
+
 def supprimer_invisibles(texte: str, compteur: Counter) -> str:
-    """Retire les caractères de format (catégorie Cf), sauf dans un émoji composé."""
+    """Retire tout caractère sans rendu visible, sauf dans un émoji composé."""
+    texte, n = CITATION.subn("", texte)
+    if n:
+        compteur["marqueur de citation d'assistant"] += n
     sortie = []
     dans_drapeau = False
     for i, car in enumerate(texte):
-        if unicodedata.category(car) != "Cf":
+        if car in VARIANTES_D_EMOJI and _variante_d_emoji(texte, i):
+            sortie.append(car)
+            continue
+        controle = (unicodedata.category(car) == "Cc" and car not in "\t\n\r"
+                    and car not in SEPARATEURS_DE_LIGNE)
+        if unicodedata.category(car) != "Cf" and car not in AUTRES_INVISIBLES and not controle:
             sortie.append(car)
             dans_drapeau = car == DRAPEAU_NOIR
             continue
@@ -123,6 +163,30 @@ def normaliser_espaces(texte: str, compteur: Counter) -> str:
         else:
             sortie.append(car)
     return "".join(sortie)
+
+
+def remettre_en_latin(texte: str, compteur: Counter) -> str:
+    """Remplace lettres stylisées et lettres sosies par leur équivalent latin.
+
+    Un texte qui contient du vrai cyrillique ou du vrai grec ne voit corrigés
+    que ses mots mêlant deux alphabets.
+    """
+    def simple(m: re.Match) -> str:
+        compteur["lettre stylisée"] += 1
+        return unicodedata.normalize("NFKC", m.group(0))
+
+    texte = STYLISEES.sub(simple, texte)
+    autre_alphabet = any(0x370 <= ord(c) < 0x530 and c not in SOSIES for c in texte)
+
+    def latin(m: re.Match) -> str:
+        mot = m.group(0)
+        n = sum(c in SOSIES for c in mot)
+        if not n or (autre_alphabet and not any(c.isascii() for c in mot)):
+            return mot
+        compteur["lettre sosie d'un autre alphabet"] += n
+        return "".join(SOSIES.get(c, c) for c in mot)
+
+    return MOT.sub(latin, texte)
 
 
 def masquer(texte: str) -> tuple[str, list[str], str]:
@@ -232,6 +296,8 @@ def nettoyer(texte: str, typo_fr: bool = True, sans_markdown: bool = False,
     texte = normaliser_espaces(texte, compteur)
     texte = unicodedata.normalize("NFC", texte).replace("\r\n", "\n").replace("\r", "\n")
     texte, morceaux, borne = masquer(texte)
+
+    texte = remettre_en_latin(texte, compteur)
 
     def regles(prose: str, compte: Counter) -> str:
         if sans_markdown:

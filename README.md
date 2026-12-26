@@ -69,7 +69,7 @@ python3 scripts/nettoyer.py article.md -o article.md --rapport
 python3 scripts/nettoyer.py brouillon.txt --tirets --sans-markdown > mail.txt
 ```
 
-Un texte copié depuis un assistant emporte souvent des caractères qu'on ne voit pas : espaces de largeur nulle, espaces fines, marques de sens d'écriture. Le script les retire, supprime les espaces en trop et rend insécable l'espace qui précède ; : ! ? et %. Il ne change aucun mot et laisse le code, les liens et les tirets de dialogue comme ils sont.
+Un texte copié depuis un assistant emporte souvent des caractères qu'on ne voit pas : espaces de largeur nulle, espaces fines, marques de sens d'écriture, sélecteurs de variante, lettres cyrilliques à la place des nôtres. Le script les retire, supprime les espaces en trop et rend insécable l'espace qui précède ; : ! ? et %. Il ne change aucun mot et laisse le code, les liens et les tirets de dialogue comme ils sont.
 
 `--tirets` remplace les tirets d'incise par des virgules. `--sans-markdown` enlève les `**` et les `#` d'un texte qui part dans un mail. `--sans-typo-fr` garde la ponctuation telle quelle, pour un message de forum par exemple. `--rapport` liste ce qui a été retiré.
 
@@ -97,7 +97,7 @@ Le dépôt ne recopie aucun texte source. Il décrit des traits de style et donn
 
 ## Limites
 
-La skill ne cherche pas à tromper les détecteurs d'IA et n'ajoute jamais de fautes. Elle supprime par défaut les tirets cadratin et demi-cadratin, une règle de style plutôt qu'un signe d'écriture humaine, sauf si votre échantillon de voix en contient. Elle ne vérifie pas les faits du texte : elle les conserve et signale ceux qui manquent.
+La skill ne cherche pas à tromper les détecteurs d'IA et n'ajoute jamais de fautes. Elle supprime par défaut les tirets cadratin et demi-cadratin, une règle de style plutôt qu'un signe d'écriture humaine, sauf si votre échantillon de voix en contient. Le nettoyage porte sur les caractères : il ne détecte ni n'efface un filigrane statistique, inscrit dans le choix des mots. La skill ne vérifie pas les faits du texte : elle les conserve et signale ceux qui manquent.
 
 ## Contenu
 

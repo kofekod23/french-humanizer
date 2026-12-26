@@ -32,6 +32,40 @@ def test_emojis_composes_intacts():
     assert propre("mot\u200dmot et x\U000e0041y\n") == "motmot et xy\n"
 
 
+def test_aucun_invisible_ne_passe():
+    import unicodedata
+    permis = {0x09, 0x0A, 0x0D, 0x20, 0xA0, 0x202F}
+    suspects = {c for c in range(0x110000) if not 0xD800 <= c < 0xE000
+                and unicodedata.category(chr(c)) in ("Cf", "Cc", "Zl", "Zp", "Zs")}
+    for plage in ((0x034F, 0x0350), (0x115F, 0x1161), (0x17B4, 0x17B6), (0x180B, 0x1810), (0x2800, 0x2801),
+                  (0x3164, 0x3165), (0xFE00, 0xFE10), (0xFFA0, 0xFFA1), (0xE0100, 0xE01F0)):
+        suspects |= set(range(*plage))
+    suspects -= permis
+    sortie = propre("\n\n".join(f"mot{chr(c)}mot" for c in sorted(suspects)))
+    assert not {ord(c) for c in sortie} & suspects
+
+
+def test_message_cache_derriere_un_emoji():
+    message = "".join(chr(0xE0100 + o) for o in b"cache") + chr(0xFE0F) * 3
+    assert propre(f"Bravo \u2764{chr(0xFE0F)}{message} !\n", typo_fr=False) == f"Bravo \u2764{chr(0xFE0F)} !\n"
+    assert propre(f"1{chr(0xFE0F)}{chr(0x20E3)} puis\n") == f"1{chr(0xFE0F)}{chr(0x20E3)} puis\n"
+
+
+def test_citation_d_assistant():
+    marque = f"{chr(0xE200)}cite{chr(0xE202)}turn0search1{chr(0xE201)}"
+    assert propre(f"Le prix baisse.{marque}\n") == "Le prix baisse.\n"
+
+
+def test_lettres_sosies_et_stylisees():
+    o, a = chr(0x43E), chr(0x430)
+    assert propre(f"Le m{o}t {a} compté\n") == "Le mot a compté\n"
+    gras = "".join(chr(0x1D400 + ord(c) - ord("A")) for c in "MOT")
+    assert propre(f"{gras} {chr(0xFF41)}\n") == "MOT a\n"
+    # vrai cyrillique, unités et symboles grecs restent
+    for texte in ("Le mot \u043c\u043e\u0441\u043a\u0432\u0430 est russe\n", "5 \u03bcm, \u0394T, \u03a9, \u00b5F, x\u00b2\n"):
+        assert propre(texte) == texte
+
+
 def test_espaces_exotiques_mais_insecables_gardees():
     assert propre("un\u2009deux\u3000trois\n") == "un deux trois\n"
     texte = f"1{INSEC}455{INSEC}746 habitants, 12{INSEC}V, M.{INSEC}Durand\n"
