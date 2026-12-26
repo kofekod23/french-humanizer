@@ -1314,7 +1314,16 @@ Nettoyage : `--tirets --sans-markdown --sans-typo-fr`. LinkedIn n'affiche pas le
 - Dire de quoi chaque pourcentage est la part (« 34% du chiffre d'affaires possible » : possible comment ?). Une notion abstraite, comme une marge d'incertitude, demande un exemple chiffré, annoncé comme inventé.
 - Répondre à la question que le lecteur se pose juste après le résultat, et finir les conseils par la façon de lire ce qu'on obtient.
 - Relire comme quelqu'un qui découvre le sujet et reprendre toute phrase qu'il faudrait lire deux fois.
+- Vérifier que deux chiffres voisins ne se contredisent pas aux yeux du lecteur. Un test qui « coûte 14% » à côté d'une courbe qui monte demande une phrase d'explication.
 - Garder deux ou trois chevilles au plus. Les empiler donne un pastiche.
+- Prendre la place qu'il faut. Un sujet technique peut demander dix minutes de lecture ; un raccourci qui perd le lecteur coûte plus cher qu'un paragraphe de plus.
+
+**Illustrer, à chaque article**
+- Dessiner l'exemple suivi dans le texte : quelques vignettes simples, numérotées, une phrase courte sous chacune. Le lecteur doit comprendre l'idée sans lire le paragraphe.
+- Montrer le résultat principal par une courbe dès qu'il évolue dans le temps. L'histogramme sert à comparer des valeurs fixes, pas à raconter ce qui se passe semaine après semaine.
+- Tracer les courbes à partir des données publiées par l'étude, vérifier qu'on retrouve ses chiffres et citer la source sous la figure. Sans données, ne pas inventer de courbe : faire un schéma et écrire « exemple fictif » ou « chiffres inventés ».
+- Raconter la courbe dans le texte, ligne par ligne : ce qu'on voit, à quel moment ça change et pourquoi.
+- Titrer la figure par ce qu'elle montre, nommer les lignes à côté de leur tracé, donner un texte alternatif et regarder le rendu sur mobile.
 
 Prendre le ton, pas les phrases : ne recopier aucun passage des articles d'origine.
 
