@@ -2,7 +2,7 @@
 
 Cette skill pour Claude Code et Claude.ai réécrit un texte français produit par une IA pour qu'on le croie écrit par une personne, sans changer ce qu'il affirme. C'est l'adaptation française de [blader/humanizer](https://github.com/blader/humanizer).
 
-*In English: this Claude Code skill rewrites French text written by an AI so that it reads as if a person wrote it. It checks 32 patterns specific to French and follows 41 register profiles, drawn from human writing published mostly before 2020. It also offers 13 writing frameworks (plain language, decision memo, press release, postmortem...) and 7 character voices, adapted to French. You can add your own emails so rewrites match your voice, and two small Python scripts come with it: one flags the patterns without rewriting anything, the other strips invisible characters and fixes French spacing.*
+*In English: this Claude Code skill rewrites French text written by an AI so that it reads as if a person wrote it. It checks 32 patterns specific to French and follows 42 register profiles, drawn from human writing published mostly before 2020. It also offers 13 writing frameworks (plain language, decision memo, press release, postmortem...) and 7 character voices, adapted to French. You can add your own emails so rewrites match your voice, and two small Python scripts come with it: one flags the patterns without rewriting anything, the other strips invisible characters and fixes French spacing.*
 
 ## Installation
 
@@ -87,7 +87,7 @@ La skill lance ce nettoyage elle-même sur la version finale.
 
 La méthode vient de blader/humanizer : repérer les motifs, écrire un premier jet, le critiquer, livrer la version finale. Le catalogue de motifs part du guide *Signs of AI writing* de Wikipédia et ajoute ce qui est propre au français : titres en capitales à l'anglaise, connecteurs en série, calques de l'anglais, nominalisations, tiret cadratin.
 
-Les 41 profils de registre ont été établis en lisant des textes humains publiés avant 2020, jusqu'en 2021 pour quelques genres récents, donc avant la diffusion des assistants de rédaction fin 2022. Quand c'était possible, les pages ont été lues dans leur version archivée pour être sûr de leur date. Les types de sources :
+Les 42 profils de registre ont été établis en lisant des textes humains publiés avant 2020, jusqu'en 2021 pour quelques genres récents, donc avant la diffusion des assistants de rédaction fin 2022. Quand c'était possible, les pages ont été lues dans leur version archivée pour être sûr de leur date. Les types de sources :
 
 - décisions de justice, documentation réglementaire et documentation de fabricants ;
 - dépêches d'agence, presse nationale et régionale, éditoriaux ;
@@ -113,7 +113,7 @@ La skill cherche à faire classer le texte comme humain par les détecteurs d'IA
 |---|---|
 | `SKILL.md` | Déroulé, règles, typographie, « qui parle, à qui » |
 | `references/motifs-ia-fr.md` | Les 32 motifs, avec un avant/après chacun |
-| `references/registres.md` | Les 41 profils de registre |
+| `references/registres.md` | Les 42 profils de registre |
 | `references/cadres.md` | 13 cadres de rédaction et 7 voix de personnages |
 | `references/sources.md` | Méthode de constitution du corpus |
 | `scripts/scan.py` | Repérage des motifs |

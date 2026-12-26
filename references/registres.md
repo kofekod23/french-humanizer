@@ -47,6 +47,7 @@ Pour chaque profil : ce qu'on observe chez les humains, ce que fait une IA, ce q
 - 39. Billet de chef de projet
 - 40. Construire une roadmap (billet de responsable produit)
 - 41. Post LinkedIn
+- 42. Billet de veille SEO (étude commentée)
 
 ---
 
@@ -1277,6 +1278,57 @@ Nettoyage : `--tirets --sans-markdown --sans-typo-fr`. LinkedIn n'affiche pas le
 > Devis de 4 pages refusé mardi. Le même en une demi-page, signé jeudi.
 
 (Exemple fictif.)
+
+---
+
+## 42. Billet de veille SEO (étude commentée)
+
+**Corpus :** huit articles d'Olivier Andrieu publiés sur Abondance de juillet 2017 à octobre 2019, lus dans leur version archivée fin 2019 (liens dans `sources.md`). Sept commentent une étude, le huitième résume l'actualité de la semaine. Pour s'en inspirer, ouvrir un ou deux de ces liens avant d'écrire, de préférence sur un sujet proche.
+
+**Observé chez les humains**
+- Un chapeau de deux ou trois phrases donne le résultat et finit souvent sur des points de suspension. Le titre porte la mention « (étude) ».
+- Le corps commence par la source : qui a publié, quand, sur combien de cas et dans quels pays.
+- Phrases longues, 31 mots en moyenne et 25 en médiane, tenues par des relatives et des parenthèses. Une sur huit fait moins de dix mots.
+- La parenthèse sert à tout : préciser un chiffre, donner un avis, glisser une réserve ou une pique. Une trentaine pour 2 100 mots.
+- L'auteur dit ce que vaut l'étude, y compris quand elle n'apprend rien : « Rien de très nouveau donc », « pas de grande révolution ». Il signale que le commanditaire a intérêt au résultat.
+- Les chiffres viennent en liste, puis un paragraphe dit ce qu'il faut en penser.
+- Des chevilles de conversation : « Petit rappel », « Bien sûr », « Ceci dit », « Quoi qu'il en soit », « Bref ». Chacune une fois par article, pas à chaque paragraphe.
+- « Nous » pour la rédaction, « on » pour le métier, « vous » pour le lecteur.
+- Une exclamation de temps en temps, un émoji dans un article sur trois environ.
+- La fin est courte et légère : un conseil de bon sens, un encouragement à patienter. Pas de synthèse.
+
+**Ce que fait une IA**
+- Raconte l'étude sans la juger, ou la juge avec des précautions générales (« ces résultats sont à nuancer »).
+- Aligne des phrases de même longueur, chacune avec son fait, et ferme chaque paragraphe sur une formule bien ronde.
+- Annonce ce qu'elle va dire : « La solution tient en une phrase », « Reste la question qui fâche », « L'astuce consiste à ».
+- Oublie de dire qui a payé l'étude, ou le met en note à la fin.
+- Empile le jargon de la source, ou l'explique par une définition de dictionnaire.
+
+**À viser :** un spécialiste qui a lu l'étude pour ses lecteurs et leur dit ce qu'il en retient. Le lecteur est légèrement initié : il doit comprendre à la première lecture et apprendre quelque chose.
+
+- Nommer la source, son intérêt dans l'affaire et la taille de l'échantillon dès le premier paragraphe.
+- Expliquer chaque terme de métier à sa première apparition, dans la phrase, en disant à quoi la chose sert.
+- Prendre un seul exemple concret et le suivre jusqu'aux conseils. Le présenter comme un exemple (« prenons un site qui… »), jamais comme un client réel.
+- Garder une seule idée par phrase longue. Si on se perd en la lisant à voix haute, la couper.
+- Séparer ce que dit l'étude de ce que l'auteur en déduit (« ce qui suit n'engage que moi »).
+- Dire de quoi chaque pourcentage est la part (« 34% du chiffre d'affaires possible » : possible comment ?). Une notion abstraite, comme une marge d'incertitude, demande un exemple chiffré, annoncé comme inventé.
+- Répondre à la question que le lecteur se pose juste après le résultat, et finir les conseils par la façon de lire ce qu'on obtient.
+- Relire comme quelqu'un qui découvre le sujet et reprendre toute phrase qu'il faudrait lire deux fois.
+- Garder deux ou trois chevilles au plus. Les empiler donne un pastiche.
+
+Prendre le ton, pas les phrases : ne recopier aucun passage des articles d'origine.
+
+Nettoyage : options par défaut. Le script laisse « 34% » tel quel ; suivre l'usage du site.
+
+**Avant :**
+> Une étude récente met en lumière les limites des modèles de marketing mix. En suivant systématiquement leurs recommandations, les entreprises risquent de passer à côté de canaux performants. La solution tient en un mot : l'exploration. Un enseignement précieux pour tous les annonceurs.
+
+**Après :**
+> Une intéressante étude de PyMC Labs (l'éditeur de PyMC-Marketing, il faut le savoir avant de lire la suite) s'est penchée sur une question que l'on pose rarement aux prestataires de Marketing Mix Modeling : que se passe-t-il si on fait exactement ce que dit le modèle, semaine après semaine, pendant un an ? Réponse : pas grand-chose de bon, du moins si le modèle s'est trompé au départ sur l'un des canaux...
+>
+> Petit rappel pour ceux qui ne pratiquent pas la discipline tous les jours : un MMM regarde vos dépenses et vos ventes passées, en déduit ce que rapporte chaque canal, et un optimiseur vous propose ensuite une répartition du budget.
+
+(Texte original. L'étude existe : Orduz et De Rosa, arXiv 2612.13736.)
 
 ---
 
