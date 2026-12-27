@@ -1314,6 +1314,8 @@ Nettoyage : `--tirets --sans-markdown --sans-typo-fr`. LinkedIn n'affiche pas le
 - Dire de quoi chaque pourcentage est la part (« 34% du chiffre d'affaires possible » : possible comment ?). Une notion abstraite, comme une marge d'incertitude, demande un exemple chiffré, annoncé comme inventé.
 - Répondre à la question que le lecteur se pose juste après le résultat, et finir les conseils par la façon de lire ce qu'on obtient.
 - Relire comme quelqu'un qui découvre le sujet et reprendre toute phrase qu'il faudrait lire deux fois.
+- Changer d'exemple, d'ouverture et de chute d'un article à l'autre. Une série où chaque billet commence et finit de la même façon se repère aussi vite qu'une phrase toute faite.
+- Ne prêter à l'auteur ni souvenir, ni client, ni habitude qu'il n'a pas racontés. « Je conseille » passe, « je vois souvent » demande qu'il l'ait dit.
 - Vérifier que deux chiffres voisins ne se contredisent pas aux yeux du lecteur. Un test qui « coûte 14% » à côté d'une courbe qui monte demande une phrase d'explication.
 - Garder deux ou trois chevilles au plus. Les empiler donne un pastiche.
 - Rouvrir les sources une fois l'article écrit, avant de le valider : retrouver chaque chiffre, nom et date dans le texte d'origine, pas dans un résumé ni dans une version précédente de l'article. Lire aussi la section des limites, qui contient souvent la nuance oubliée. Une source inaccessible se signale.
