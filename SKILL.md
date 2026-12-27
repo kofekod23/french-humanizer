@@ -141,10 +141,9 @@ Les détecteurs (GPTZero, ZeroGPT, Compilatio, Lucide.ai pour le français, Pang
 
 ### Tester en ligne, seulement sur demande
 
-- **Choisir un détecteur qui détecte.** Il faut un navigateur. `scan.py` ne remplace pas un détecteur : il a donné 0/100 à des textes que Pangram classait 100 % IA. Soumettre d'abord un texte témoin, écrit par un modèle et non retouché : un détecteur qui le classe humain ne prouve rien, l'écarter. Sur un même témoin en français, le 27 décembre 2026, Copyleaks et Grammarly l'ont signalé, alors que ZeroGPT et QuillBot lui ont donné 0 % ; refaire l'essai, ces outils changent. Relire le texte dans le champ avant de lancer l'analyse, la saisie automatique perd parfois des lettres. Tester l'article entier, pas seulement son début, et rapporter chaque résultat avec le nom de l'outil, la date et le nombre de mots.
-- **Reprendre les passages signalés.** Si l'utilisateur rapporte le résultat d'un détecteur, réécrire ces passages depuis l'idée, sans repartir de la phrase signalée. Se méfier du détail par passage : sur un même article, Copyleaks a jugé humaine une première moitié, puis l'a classée IA au test suivant alors qu'elle n'avait pas changé. Seul le verdict sur le texte entier compte.
-- **Repartir de la source quand tout le texte est refusé.** Ne pas relire la version refusée avant de réécrire : son plan, ses exemples et ses tournures reviennent tout seuls. Rouvrir les documents d'origine, choisir un autre angle, un autre exemple et un autre plan. Le même article, retouché, est resté classé IA (58 %, puis 100 %) ; réécrit ainsi, il est passé à 0 % sur Copyleaks.
-- **Quand un test est demandé, retester après chaque retouche**, sauf si l'utilisateur s'en passe : un résultat ne vaut que pour la version exacte qui a été soumise. Corriger d'abord le fond (relecture à froid, sources), tester ensuite, puis montrer le texte.
+- **Vérifier d'abord le détecteur.** Lui soumettre un texte écrit par un modèle et non retouché : s'il le classe humain, l'écarter. `scan.py` ne remplace pas un détecteur, il ne mesure que les motifs du catalogue.
+- **Tester le texte entier**, dans sa version finale, et donner le résultat avec le nom de l'outil et la date.
+- **Réécrire les passages signalés depuis l'idée**, sans repartir de la phrase. Si tout le texte est refusé, rouvrir la matière d'origine et changer d'angle, de plan et d'exemple plutôt que retoucher.
 
 Un cadre strict (langage clair, procédure, brève) rend la prose régulière, donc plus facile à classer comme générée. Si l'utilisateur veut à la fois un cadre et passer les détecteurs, le lui dire et lui laisser choisir.
 

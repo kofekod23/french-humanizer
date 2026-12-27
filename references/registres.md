@@ -1304,46 +1304,17 @@ Nettoyage : `--tirets --sans-markdown --sans-typo-fr`. LinkedIn n'affiche pas le
 - Oublie de dire qui a payé l'étude, ou le met en note à la fin.
 - Empile le jargon de la source, ou l'explique par une définition de dictionnaire.
 
-**À viser :** un spécialiste qui a lu l'étude pour ses lecteurs et leur dit ce qu'il en retient. Régler le niveau sur le public. Pour des marketeurs exigeants, le cas courant d'une veille, supposer les bases connues, garder un ton détendu et leur apprendre quelque chose ; ils doivent tout de même comprendre à la première lecture.
-
-- Nommer la source, son intérêt dans l'affaire et la taille de l'échantillon dès le premier paragraphe.
-- N'expliquer que ce que ce public ne pratique pas : une notion de statistique, une méthode d'étude, un sigle neuf. Définir impression, requête, CTR ou robots.txt à des professionnels les fait décrocher. Pour des débutants, expliquer chaque terme à sa première apparition, dans la phrase.
-- Dire ce que le résultat change pour le lecteur : budget, acquisition, reporting.
-- Prendre un seul exemple concret et le suivre jusqu'aux conseils. Le présenter comme un exemple (« prenons un site qui… »), jamais comme un client réel.
-- Employer les mots du métier pour parler des gens : client, prospect, visiteur, internaute, e-commerçant, marque. L'exemple type est une marque ou une boutique en ligne, pas un artisan au nom de métier rare : « un chausseur de Romans » se lit « un chasseur de romans ».
-- Ne pas inventer de nom de marque pour l'exemple : un patronyme fictif fait sourire et détourne l'attention. Écrire « une marque de chaussures » ou XXXXX, dans le texte comme dans les figures.
-- Garder une seule idée par phrase longue. Si on se perd en la lisant à voix haute, la couper.
-- Séparer ce que dit l'étude de ce que l'auteur en déduit (« ce qui suit n'engage que moi »).
-- Dire de quoi chaque pourcentage est la part (« 34% du chiffre d'affaires possible » : possible comment ?). Une notion abstraite, comme une marge d'incertitude, demande un exemple chiffré, annoncé comme inventé.
-- Répondre à la question que le lecteur se pose juste après le résultat, et finir les conseils par la façon de lire ce qu'on obtient.
-- Relire comme quelqu'un qui découvre le sujet et reprendre toute phrase qu'il faudrait lire deux fois.
-- Changer d'exemple, d'ouverture et de chute d'un article à l'autre. Une série où chaque billet commence et finit de la même façon se repère aussi vite qu'une phrase toute faite.
-- Ne prêter à l'auteur ni souvenir, ni client, ni habitude qu'il n'a pas racontés. « Je conseille » passe, « je vois souvent » demande qu'il l'ait dit.
-- Vérifier que deux chiffres voisins ne se contredisent pas aux yeux du lecteur. Un test qui « coûte 14% » à côté d'une courbe qui monte demande une phrase d'explication.
-- Garder deux ou trois chevilles au plus. Les empiler donne un pastiche.
-- Rouvrir les sources une fois l'article écrit, avant de le valider : retrouver chaque chiffre, nom et date dans le texte d'origine, pas dans un résumé ni dans une version précédente de l'article. Lire aussi la section des limites, qui contient souvent la nuance oubliée. Une source inaccessible se signale.
-- Prendre la place qu'il faut. Un sujet technique peut demander dix minutes de lecture ; un raccourci qui perd le lecteur coûte plus cher qu'un paragraphe de plus.
-
-**Illustrer, à chaque article**
-- Dessiner l'exemple suivi dans le texte : quelques vignettes simples, numérotées, une phrase courte sous chacune. Le lecteur doit comprendre l'idée sans lire le paragraphe.
-- Montrer le résultat principal par une courbe dès qu'il évolue dans le temps. L'histogramme sert à comparer des valeurs fixes, pas à raconter ce qui se passe semaine après semaine.
-- Tracer les courbes à partir des données publiées par l'étude, vérifier qu'on retrouve ses chiffres et citer la source sous la figure. Sans données, ne pas inventer de courbe : faire un schéma et écrire « exemple fictif » ou « chiffres inventés ».
-- Raconter la courbe dans le texte, ligne par ligne : ce qu'on voit, à quel moment ça change et pourquoi.
-- Titrer la figure par ce qu'elle montre, nommer les lignes à côté de leur tracé, donner un texte alternatif et regarder le rendu sur mobile.
-
-Prendre le ton, pas les phrases : ne recopier aucun passage des articles d'origine.
+**À viser :** un spécialiste qui a lu l'étude pour ses lecteurs et leur dit ce qu'il en retient. Demander qui lit : supposer les bases connues de professionnels, les expliquer dans la phrase à des débutants. Nommer la source, son intérêt dans l'affaire et la taille de l'échantillon dès le premier paragraphe. Suivre un seul exemple concret jusqu'aux conseils, annoncé comme fictif s'il l'est. Séparer ce que dit l'étude de ce que l'auteur en déduit. Dire de quoi chaque pourcentage est la part. Garder deux ou trois chevilles au plus, les empiler donne un pastiche. Rouvrir la source une fois le billet écrit, limites comprises, pour y retrouver chaque chiffre. Prendre le ton, pas les phrases : ne recopier aucun passage des articles d'origine.
 
 Nettoyage : options par défaut. Le script laisse « 34% » tel quel ; suivre l'usage du site.
 
 **Avant :**
-> Une étude récente met en lumière les limites des modèles de marketing mix. En suivant systématiquement leurs recommandations, les entreprises risquent de passer à côté de canaux performants. La solution tient en un mot : l'exploration. Un enseignement précieux pour tous les annonceurs.
+> Une étude récente met en lumière l'importance de la vitesse de chargement. Les sites les plus rapides obtiennent de meilleurs résultats. Un enseignement précieux pour tous les acteurs du web.
 
 **Après :**
-> Une intéressante étude de PyMC Labs (l'éditeur de PyMC-Marketing, il faut le savoir avant de lire la suite) s'est penchée sur une question que l'on pose rarement aux prestataires de Marketing Mix Modeling : que se passe-t-il si on fait exactement ce que dit le modèle, semaine après semaine, pendant un an ? Réponse : pas grand-chose de bon, du moins si le modèle s'est trompé au départ sur l'un des canaux...
->
-> Petit rappel pour ceux qui ne pratiquent pas la discipline tous les jours : un MMM regarde vos dépenses et vos ventes passées, en déduit ce que rapporte chaque canal, et un optimiseur vous propose ensuite une répartition du budget.
+> Un hébergeur (qui vend justement des serveurs plus rapides, autant le savoir) a comparé 400 sites français avant et après un changement d'offre. Les pages s'affichent en moyenne une seconde plus tôt, et le trafic venu de Google a gagné... 2%. Rien de très spectaculaire donc, d'autant que l'étude ne dit pas ce que ces sites ont modifié d'autre pendant les trois mois du test.
 
-(Texte original. L'étude existe : Orduz et De Rosa, arXiv 2612.13736.)
+(Exemple fictif.)
 
 ---
 
