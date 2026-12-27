@@ -1316,6 +1316,7 @@ Nettoyage : `--tirets --sans-markdown --sans-typo-fr`. LinkedIn n'affiche pas le
 - Relire comme quelqu'un qui découvre le sujet et reprendre toute phrase qu'il faudrait lire deux fois.
 - Vérifier que deux chiffres voisins ne se contredisent pas aux yeux du lecteur. Un test qui « coûte 14% » à côté d'une courbe qui monte demande une phrase d'explication.
 - Garder deux ou trois chevilles au plus. Les empiler donne un pastiche.
+- Rouvrir les sources une fois l'article écrit, avant de le valider : retrouver chaque chiffre, nom et date dans le texte d'origine, pas dans un résumé ni dans une version précédente de l'article. Lire aussi la section des limites, qui contient souvent la nuance oubliée. Une source inaccessible se signale.
 - Prendre la place qu'il faut. Un sujet technique peut demander dix minutes de lecture ; un raccourci qui perd le lecteur coûte plus cher qu'un paragraphe de plus.
 
 **Illustrer, à chaque article**
