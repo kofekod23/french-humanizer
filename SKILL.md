@@ -125,10 +125,12 @@ Sans terminal, appliquer les mêmes règles à la main : n'écrire ni caractère
 ## Vérifier le résultat
 
 - `python3 scripts/nettoyer.py texte.md --rapport > /dev/null` sur la version finale, avec les mêmes options que pour le nettoyage : le rapport doit dire « Rien à nettoyer ».
-- `python3 scripts/scan.py texte.md` sur la version finale : le score doit avoir nettement baissé. Il mesure les motifs du catalogue, pas l'auteur. Exception : un texte court à étiquettes en gras (cadres 7 et 9) peut monter à 100 par sa seule forme. Dans ce cas, regarder les constats et non le score : il ne doit rester que le motif 24.
+- `python3 scripts/scan.py texte.md`, pour un texte long ou réécrit ; inutile sur un texte court ou un README. Ce repérage est local, rien n'est envoyé en ligne. Le score doit avoir nettement baissé. Il mesure les motifs du catalogue, pas l'auteur. Exception : un texte court à étiquettes en gras (cadres 7 et 9) peut monter à 100 par sa seule forme. Dans ce cas, regarder les constats et non le score : il ne doit rester que le motif 24.
 - Relire à voix haute : une phrase qu'on ne dirait jamais à ce lecteur-là est à revoir.
 
 ## Face aux détecteurs
+
+**Aucun test en ligne par défaut.** La skill sert d'abord à bien rédiger. README, documentation, mail, note, article : écrire, relire, nettoyer, livrer, sans ouvrir de détecteur, sans le proposer et sans signaler que le texte n'a pas été testé. Un test se fait seulement si l'utilisateur le demande pour ce texte, ou si une consigne de son projet l'exige pour ce type de contenu ; une demande faite pour un texte ne vaut pas pour les suivants.
 
 Les détecteurs (GPTZero, ZeroGPT, Compilatio, Lucide.ai pour le français, Pangram…) cherchent surtout une prose prévisible et régulière. Pour qu'ils classent le texte comme humain :
 
@@ -136,10 +138,13 @@ Les détecteurs (GPTZero, ZeroGPT, Compilatio, Lucide.ai pour le français, Pang
 - **Mettre de la matière que le modèle n'aurait pas trouvée** : un nom, une date, un montant, un détail vécu, donnés par l'auteur. S'ils manquent, les demander.
 - **Casser la régularité** : une phrase de quatre mots à côté d'une de trente, des paragraphes inégaux, une idée laissée sans conclusion quand elle n'en appelle pas.
 - **Choisir le mot de l'auteur** plutôt que le plus attendu : son jargon, ses tournures orales, ses avis tranchés.
-- **Tester pour de vrai, si l'utilisateur le demande** et qu'un navigateur est disponible. `scan.py` ne remplace pas un détecteur : il a donné 0/100 à des textes que Pangram classait 100 % IA. Soumettre d'abord un texte témoin, écrit par un modèle et non retouché : un détecteur qui le classe humain ne prouve rien, l'écarter. Sur un même témoin en français, le 27 décembre 2026, Copyleaks et Grammarly l'ont signalé, alors que ZeroGPT et QuillBot lui ont donné 0 % ; refaire l'essai, ces outils changent. Relire le texte dans le champ avant de lancer l'analyse, la saisie automatique perd parfois des lettres. Tester l'article entier, pas seulement son début, et rapporter chaque résultat avec le nom de l'outil, la date et le nombre de mots.
+
+### Tester en ligne, seulement sur demande
+
+- **Choisir un détecteur qui détecte.** Il faut un navigateur. `scan.py` ne remplace pas un détecteur : il a donné 0/100 à des textes que Pangram classait 100 % IA. Soumettre d'abord un texte témoin, écrit par un modèle et non retouché : un détecteur qui le classe humain ne prouve rien, l'écarter. Sur un même témoin en français, le 27 décembre 2026, Copyleaks et Grammarly l'ont signalé, alors que ZeroGPT et QuillBot lui ont donné 0 % ; refaire l'essai, ces outils changent. Relire le texte dans le champ avant de lancer l'analyse, la saisie automatique perd parfois des lettres. Tester l'article entier, pas seulement son début, et rapporter chaque résultat avec le nom de l'outil, la date et le nombre de mots.
 - **Reprendre les passages signalés.** Si l'utilisateur rapporte le résultat d'un détecteur, réécrire ces passages depuis l'idée, sans repartir de la phrase signalée. Se méfier du détail par passage : sur un même article, Copyleaks a jugé humaine une première moitié, puis l'a classée IA au test suivant alors qu'elle n'avait pas changé. Seul le verdict sur le texte entier compte.
 - **Repartir de la source quand tout le texte est refusé.** Ne pas relire la version refusée avant de réécrire : son plan, ses exemples et ses tournures reviennent tout seuls. Rouvrir les documents d'origine, choisir un autre angle, un autre exemple et un autre plan. Le même article, retouché, est resté classé IA (58 %, puis 100 %) ; réécrit ainsi, il est passé à 0 % sur Copyleaks.
-- **Retester après chaque retouche**, même légère : un résultat ne vaut que pour la version exacte qui a été soumise. Corriger d'abord le fond (relecture à froid, sources), tester ensuite, puis montrer le texte.
+- **Quand un test est demandé, retester après chaque retouche**, sauf si l'utilisateur s'en passe : un résultat ne vaut que pour la version exacte qui a été soumise. Corriger d'abord le fond (relecture à froid, sources), tester ensuite, puis montrer le texte.
 
 Un cadre strict (langage clair, procédure, brève) rend la prose régulière, donc plus facile à classer comme générée. Si l'utilisateur veut à la fois un cadre et passer les détecteurs, le lui dire et lui laisser choisir.
 
