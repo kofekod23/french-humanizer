@@ -1304,12 +1304,14 @@ Nettoyage : `--tirets --sans-markdown --sans-typo-fr`. LinkedIn n'affiche pas le
 - Oublie de dire qui a payé l'étude, ou le met en note à la fin.
 - Empile le jargon de la source, ou l'explique par une définition de dictionnaire.
 
-**À viser :** un spécialiste qui a lu l'étude pour ses lecteurs et leur dit ce qu'il en retient. Le lecteur est légèrement initié : il doit comprendre à la première lecture et apprendre quelque chose.
+**À viser :** un spécialiste qui a lu l'étude pour ses lecteurs et leur dit ce qu'il en retient. Régler le niveau sur le public. Pour des marketeurs exigeants, le cas courant d'une veille, supposer les bases connues, garder un ton détendu et leur apprendre quelque chose ; ils doivent tout de même comprendre à la première lecture.
 
 - Nommer la source, son intérêt dans l'affaire et la taille de l'échantillon dès le premier paragraphe.
-- Expliquer chaque terme de métier à sa première apparition, dans la phrase, en disant à quoi la chose sert.
+- N'expliquer que ce que ce public ne pratique pas : une notion de statistique, une méthode d'étude, un sigle neuf. Définir impression, requête, CTR ou robots.txt à des professionnels les fait décrocher. Pour des débutants, expliquer chaque terme à sa première apparition, dans la phrase.
+- Dire ce que le résultat change pour le lecteur : budget, acquisition, reporting.
 - Prendre un seul exemple concret et le suivre jusqu'aux conseils. Le présenter comme un exemple (« prenons un site qui… »), jamais comme un client réel.
 - Employer les mots du métier pour parler des gens : client, prospect, visiteur, internaute, e-commerçant, marque. L'exemple type est une marque ou une boutique en ligne, pas un artisan au nom de métier rare : « un chausseur de Romans » se lit « un chasseur de romans ».
+- Ne pas inventer de nom de marque pour l'exemple : un patronyme fictif fait sourire et détourne l'attention. Écrire « une marque de chaussures » ou XXXXX, dans le texte comme dans les figures.
 - Garder une seule idée par phrase longue. Si on se perd en la lisant à voix haute, la couper.
 - Séparer ce que dit l'étude de ce que l'auteur en déduit (« ce qui suit n'engage que moi »).
 - Dire de quoi chaque pourcentage est la part (« 34% du chiffre d'affaires possible » : possible comment ?). Une notion abstraite, comme une marge d'incertitude, demande un exemple chiffré, annoncé comme inventé.
