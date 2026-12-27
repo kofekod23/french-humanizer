@@ -1309,6 +1309,7 @@ Nettoyage : `--tirets --sans-markdown --sans-typo-fr`. LinkedIn n'affiche pas le
 - Nommer la source, son intérêt dans l'affaire et la taille de l'échantillon dès le premier paragraphe.
 - Expliquer chaque terme de métier à sa première apparition, dans la phrase, en disant à quoi la chose sert.
 - Prendre un seul exemple concret et le suivre jusqu'aux conseils. Le présenter comme un exemple (« prenons un site qui… »), jamais comme un client réel.
+- Employer les mots du métier pour parler des gens : client, prospect, visiteur, internaute, e-commerçant, marque. L'exemple type est une marque ou une boutique en ligne, pas un artisan au nom de métier rare : « un chausseur de Romans » se lit « un chasseur de romans ».
 - Garder une seule idée par phrase longue. Si on se perd en la lisant à voix haute, la couper.
 - Séparer ce que dit l'étude de ce que l'auteur en déduit (« ce qui suit n'engage que moi »).
 - Dire de quoi chaque pourcentage est la part (« 34% du chiffre d'affaires possible » : possible comment ?). Une notion abstraite, comme une marge d'incertitude, demande un exemple chiffré, annoncé comme inventé.
