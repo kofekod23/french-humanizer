@@ -139,10 +139,58 @@ Les détecteurs (GPTZero, ZeroGPT, Compilatio, Lucide.ai pour le français, Pang
 - **Casser la régularité** : une phrase de quatre mots à côté d'une de trente, des paragraphes inégaux, une idée laissée sans conclusion quand elle n'en appelle pas.
 - **Choisir le mot de l'auteur** plutôt que le plus attendu : son jargon, ses tournures orales, ses avis tranchés.
 
+### Le style « posé et lié » pour les articles techniques
+
+Un texte sans aucun motif du catalogue (0/100 à `scan.py`) peut rester classé IA : ses tics ont disparu, pas sa construction. Mesuré le 30 décembre 2026 avec Pangram 4.2 sur un article réglementaire d'environ 2 400 mots, mêmes faits à chaque version :
+
+| Style essayé | Résultat |
+|---|---|
+| Journalistique vif : accroches, phrases courtes, conseils à l'impératif | 63 % IA et 13 % humain sur le corps |
+| Le même, réécrit avec plus de rythme et d'images | 100 % IA (extrait) |
+| Oral, longues phrases à virgules | classé IA (extrait) |
+| Liste de points, style fiche | 100 % IA (extrait) |
+| Notice administrative | 3 extraits sur 8 classés humains, 2 mixtes, 3 IA ; raide à lire |
+| **Posé et lié** | **96 % humain sur le corps, testé d'un bloc** |
+
+C'est un seul article et un seul outil : un point de départ à essayer, pas une garantie. Il convient aux articles techniques, réglementaires ou professionnels, pas aux posts, mails ni textes d'opinion.
+
+**À faire**
+
+- Partir du sujet et le définir avant de le commenter : « Le contrôle périodique concerne les installations de plus de dix ans… ».
+- Relier les idées dans la phrase par « qui », « puisque », « car », « lorsque », « alors que », « ce qui représente », « à moins que », « sans pouvoir dépasser ».
+- Reprendre un nom par « celui-ci », « cette dernière », « il s'agit de », et admettre une répétition plutôt qu'un synonyme élégant.
+- Donner la raison d'une consigne au lieu de la lancer : « La déclaration est à déposer avant le début des travaux, puisque c'est cette date qui ouvre le délai d'instruction ».
+- Placer les précisions entre parenthèses ou en incise, là où elles tombent, même si la phrase s'allonge.
+- Garder telles quelles les phrases écrites ou corrigées par une personne.
+
+**À éviter**
+
+- L'accroche ou la formule courte qui ferme un paragraphe : « Même règle pour les locataires. », « Ce n'est pas le cas partout. »
+- Les deux-points à effet et l'étiquette en tête de phrase : « Autre contrainte : … »
+- Les consignes à l'impératif en série : « Ouvrez… Cherchez… Relisez… »
+- Les images qui dramatisent une règle : « un piège », « un verrou », « fixer la barre », « deux portes restent ouvertes ».
+- La question posée puis résolue aussitôt.
+- La raideur : « est à mesurer », « relèvent de », « ne pouvant être reprise » à chaque phrase. Si le texte se lit comme un arrêté, remettre un sujet et un verbe conjugué.
+
+**Exemple** (écrit pour illustrer la méthode, non soumis à un détecteur)
+
+Style vif :
+
+> La déclaration ? Avant le début des travaux, jamais après. Un oubli coûte cher : tout le dossier repart de zéro. Même règle pour les locataires.
+
+Style posé et lié :
+
+> La déclaration est à déposer avant le début des travaux, puisque c'est cette date qui ouvre le délai d'instruction. Lorsqu'elle arrive après, le dossier doit être repris depuis le début, y compris si la demande vient d'un locataire.
+
+**Accroche.** Un chapô journalistique peut rester classé IA alors que le reste passe. Le garder s'il sert le lecteur : quelques pourcents ne valent pas une ouverture plate.
+
 ### Tester en ligne, seulement sur demande
 
-- **Vérifier d'abord le détecteur.** Lui soumettre un texte écrit par un modèle et non retouché : s'il le classe humain, l'écarter. `scan.py` ne remplace pas un détecteur, il ne mesure que les motifs du catalogue.
-- **Tester le texte entier**, dans sa version finale, et donner le résultat avec le nom de l'outil et la date.
+- **Vérifier d'abord le détecteur.** Lui soumettre un texte écrit par un modèle et non retouché : s'il le classe humain, l'écarter. Lui soumettre aussi un texte humain sur le même sujet, publié avant 2020 : s'il le classe IA, se méfier de son verdict pour ce genre de texte. Un score flatteur ne suffit pas non plus : le même article a obtenu 9 % IA chez ZeroGPT et 63 % chez Pangram. `scan.py` ne remplace pas un détecteur, il ne mesure que les motifs du catalogue.
+- **Tester le texte entier**, dans sa version finale, et donner le résultat avec le nom de l'outil et la date. Des extraits servent à tâtonner, mais leur verdict varie : c'est le test d'un bloc qui compte. Dire ce qui n'a pas été testé (tableaux, FAQ, résumé) et ce qui a été retouché après le test.
+- **Tâtonner avec méthode.** Écrire la même section dans trois ou quatre styles nettement différents, tester, puis étendre le style retenu, au lieu de retoucher quelques mots et de relancer.
+- **Contrôler les faits après chaque version.** Comparer par script les nombres, dates et références de l'ancienne version et de la nouvelle : rien ne doit manquer ni s'ajouter.
+- **Ne pas présenter le score comme une preuve.** « Classé humain » ne veut pas dire écrit par une personne. Si un client ou un éditeur demande si une IA a servi, le dire.
 - **Réécrire les passages signalés depuis l'idée**, sans repartir de la phrase. Si tout le texte est refusé, rouvrir la matière d'origine et changer d'angle, de plan et d'exemple plutôt que retoucher.
 
 Un cadre strict (langage clair, procédure, brève) rend la prose régulière, donc plus facile à classer comme générée. Si l'utilisateur veut à la fois un cadre et passer les détecteurs, le lui dire et lui laisser choisir.

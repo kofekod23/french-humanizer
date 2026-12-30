@@ -105,7 +105,7 @@ Le dépôt ne recopie aucun texte source. Il décrit des traits de style et donn
 
 ## Limites
 
-La skill cherche à faire classer le texte comme humain par les détecteurs d'IA, en travaillant la matière, le rythme et le vocabulaire. Elle ne garantit pas le résultat : ces outils se trompent dans les deux sens, et elle n'en interroge aucun si vous ne le demandez pas. Elle n'ajoute jamais de fautes. Elle supprime par défaut les tirets cadratin et demi-cadratin, une règle de style plutôt qu'un signe d'écriture humaine, sauf si votre échantillon de voix en contient. Le nettoyage porte sur les caractères : il ne détecte ni n'efface un filigrane statistique, inscrit dans le choix des mots. La skill ne vérifie pas les faits du texte : elle les conserve et signale ceux qui manquent.
+La skill cherche à faire classer le texte comme humain par les détecteurs d'IA, en travaillant la matière, le rythme et le vocabulaire. Elle ne garantit pas le résultat : ces outils se trompent dans les deux sens, et elle n'en interroge aucun si vous ne le demandez pas. Pour les articles techniques, elle propose un style « posé et lié », retenu après des essais sur un seul article avec un seul détecteur : c'est un point de départ, pas une recette sûre. Elle n'ajoute jamais de fautes. Elle supprime par défaut les tirets cadratin et demi-cadratin, une règle de style plutôt qu'un signe d'écriture humaine, sauf si votre échantillon de voix en contient. Le nettoyage porte sur les caractères : il ne détecte ni n'efface un filigrane statistique, inscrit dans le choix des mots. La skill ne vérifie pas les faits du texte : elle les conserve et signale ceux qui manquent.
 
 ## Contenu
 
