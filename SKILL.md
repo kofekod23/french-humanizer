@@ -7,7 +7,7 @@ description: Écrit ou réécrit une prose française pour qu'on la croie écrit
 
 Cette skill fait écrire une prose française qui se lit comme un texte humain : soit un texte neuf, rédigé ainsi dès le premier jet, soit un texte produit par un modèle de langue, réécrit sans changer ce qu'il affirme. Elle reprend la méthode de blader/humanizer (MIT) et l'adapte au français, avec un catalogue de motifs propre au français et des profils de registre tirés de textes humains publiés avant 2020 (jusqu'en 2021 pour quelques genres), avant que les assistants de rédaction se répandent.
 
-Le but est un texte qu'un lecteur croit écrit par une personne et qu'un détecteur d'IA classe comme humain. Les deux se gagnent de la même façon, par la matière et le rythme (section « Face aux détecteurs »), jamais par des fautes volontaires.
+Le but est un texte qu'un lecteur croit écrit par une personne et qu'un détecteur d'IA classe comme humain. Le premier se gagne par la matière et le travail de la phrase, jamais par des fautes volontaires. Le second n'est pas garanti : un détecteur strict peut classer comme généré un premier jet soigné, dans tous les styles essayés (section « Face aux détecteurs »).
 
 ## Pourquoi ces motifs existent
 
@@ -132,18 +132,19 @@ Sans terminal, appliquer les mêmes règles à la main : n'écrire ni caractère
 
 **Aucun test en ligne par défaut.** La skill sert d'abord à bien rédiger. README, documentation, mail, note, article : écrire, relire, nettoyer, livrer, sans ouvrir de détecteur, sans le proposer et sans signaler que le texte n'a pas été testé. Un test se fait seulement si l'utilisateur le demande pour ce texte, ou si une consigne de son projet l'exige pour ce type de contenu ; une demande faite pour un texte ne vaut pas pour les suivants.
 
-Les détecteurs (GPTZero, ZeroGPT, Compilatio, Lucide.ai pour le français, Pangram…) cherchent surtout une prose prévisible et régulière. Pour qu'ils classent le texte comme humain :
+Les détecteurs (GPTZero, ZeroGPT, Compilatio, Lucide.ai pour le français, Pangram…) n'ont pas la même sévérité. Le 1er janvier 2027, trois textes rédigés par un modèle dans des styles opposés (billet à la première personne, veille SEO, registre administratif), de 250 à 400 mots, ont tous été classés 100 % IA par Pangram 4.2, alors que l'article dont venait le deuxième était à 0 % chez Copyleaks. Aucun de ces styles n'a suffi. Ce qui améliore le texte, et parfois le score :
 
 - **Réécrire en profondeur.** Changer l'ordre des idées, le découpage des phrases et l'angle d'attaque. Remplacer des mots par des synonymes laisse la structure du modèle en place.
 - **Mettre de la matière que le modèle n'aurait pas trouvée** : un nom, une date, un montant, un détail vécu, donnés par l'auteur. S'ils manquent, les demander.
-- **Casser la régularité** : une phrase de quatre mots à côté d'une de trente, des paragraphes inégaux, une idée laissée sans conclusion quand elle n'en appelle pas.
+- **Partir des phrases de l'auteur** quand l'enjeu le justifie : lui demander de dicter ou d'écrire le brut en quelques minutes, même décousu, puis corriger la langue, l'ordre et les répétitions en gardant ses phrases. Le texte est alors vraiment le sien. L'effet sur le score n'a pas été mesuré.
 - **Choisir le mot de l'auteur** plutôt que le plus attendu : son jargon, ses tournures orales, ses avis tranchés.
 
 ### Tester en ligne, seulement sur demande
 
 - **Vérifier d'abord le détecteur.** Lui soumettre un texte écrit par un modèle et non retouché : s'il le classe humain, l'écarter. `scan.py` ne remplace pas un détecteur, il ne mesure que les motifs du catalogue.
 - **Tester le texte entier**, dans sa version finale, et donner le résultat avec le nom de l'outil et la date.
-- **Réécrire les passages signalés depuis l'idée**, sans repartir de la phrase. Si tout le texte est refusé, rouvrir la matière d'origine et changer d'angle, de plan et d'exemple plutôt que retoucher.
+- **Ne se fier qu'au score du texte entier.** Le verdict par passage est instable : un même passage change d'étiquette selon ce qui l'entoure. Ne pas retoucher phrase par phrase pour faire baisser un score, le français se dégrade avant que le résultat tienne.
+- **Si tout le texte est refusé**, le dire, puis proposer de repartir de la matière d'origine avec un autre angle et un autre plan, ou d'un brut dicté par l'auteur.
 
 Un cadre strict (langage clair, procédure, brève) rend la prose régulière, donc plus facile à classer comme générée. Si l'utilisateur veut à la fois un cadre et passer les détecteurs, le lui dire et lui laisser choisir.
 
